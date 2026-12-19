@@ -3,173 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VORTEX // The Lost Server Realms</title>
+  <title>VORTEX // The Lost Realms</title>
 
-  <!-- Classical & Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <!-- Subtle Film Grain & Vignette -->
+<body data-page="home">
   <div class="film-grain" aria-hidden="true"></div>
   <div class="ambient-vignette" aria-hidden="true"></div>
 
-  <!-- Top Sanctuary Header -->
+  <!-- Shared Navigation -->
   <header class="vault-header" id="vaultHeader">
     <div class="header-inner">
-      <a href="#worldStage" class="brand" id="resetHomeBtn" aria-label="VORTEX Home">
+      <a href="index.html" class="brand" aria-label="VORTEX Home">
         <span class="brand-emblem">
           <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
-            <path d="M20 4C28.8366 4 36 11.1634 36 20C36 25.5 32.5 30 27 32C22 33.8 16 32 13 27.5C10.5 23.8 11.5 18 15.5 15.5C18.8 13.5 23 14.8 24.5 18C25.7 20.5 24.2 23.5 21.5 24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45"/>
+            <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 3" stroke-opacity="0.4"/>
+            <path d="M20 5C28.28 5 35 11.72 35 20C35 25.2 31.8 29.5 26.8 31.3C22 33 16.5 31.2 13.7 27C11.3 23.4 12.2 18 16 15.7C19 13.9 22.8 15 24.2 18C25.3 20.3 24 23 21.4 23.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
             <circle cx="20" cy="20" r="2.2" fill="#9e1b24"/>
           </svg>
         </span>
         <span class="brand-text">
           <span class="brand-title">VORTEX</span>
-          <span class="brand-sub">THE LOST REALMS • DOWNLOAD SANCTUM</span>
+          <span class="brand-sub">SANCTUM ARCHIVE • EST. IX</span>
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#worldStage" class="nav-anchor">Open World</a>
-        <a href="#librariesSection" class="nav-anchor">Libraries</a>
-        <a href="#vaultSection" class="nav-anchor">Media Archive</a>
-        <a href="#rentalSection" class="nav-anchor">Server Space</a>
-        <a href="#servicesSection" class="nav-anchor">Fast Services</a>
+      <nav class="main-nav" aria-label="Sanctuary Navigation">
+        <a href="index.html" class="nav-anchor active">Realms &amp; Archive</a>
+        <a href="libraries.html" class="nav-anchor">Grand Libraries</a>
+        <a href="servers.html" class="nav-anchor">Servers &amp; Leasing</a>
+        <a href="upload.html" class="nav-anchor">The Forge (Upload)</a>
       </nav>
 
       <div class="header-actions">
         <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <circle cx="11" cy="11" r="7"></circle>
             <path d="M20 20L16.65 16.65"></path>
           </svg>
-          <input type="search" id="searchInput" placeholder="Search files, libraries, IDs..." autocomplete="off" />
+          <input type="search" id="searchInput" placeholder="Filter index or ID..." autocomplete="off" />
         </div>
 
-        <button class="btn-upload" id="openUploadModalBtn" title="Index a new downloadable payload">
+        <a href="upload.html" class="btn-upload">
           <span class="pulse-dot"></span>
           <span>Deploy File</span>
-        </button>
+        </a>
       </div>
     </div>
   </header>
 
   <main>
     <!-- =========================================================
-         OPEN WORLD STAGE (Sky-inspired Dark Celestial Realm)
+         OPEN WORLD STAGE (Sky: Children of the Light Inspired)
          ========================================================= -->
     <section class="world-stage" id="worldStage">
-      <canvas id="worldCanvas" aria-label="Interactive Open World Map of VORTEX"></canvas>
+      <canvas id="worldCanvas" aria-label="VORTEX Open World Exploration"></canvas>
       <div class="world-horizon-veil"></div>
 
-      <!-- World HUD Overlay -->
       <div class="world-hud-top">
         <div class="realm-coords">
-          <span class="classification-tag" id="realmIndicator">REALM I // THE OBSIDIAN HORIZON</span>
-          <span class="coord-readout" id="coordReadout">POS 000 : 000 • ALT 1,420m</span>
+          <span class="mono-tag" id="realmIndicator">I // THE OBSIDIAN CLOUDSEA</span>
+          <span class="coord-readout" id="coordReadout">0900 : 0480 • 1,420m</span>
         </div>
 
         <div class="world-controls">
           <button class="btn-roam-toggle" id="toggleRoamBtn">
             <span class="roam-dot"></span>
-            <span id="roamBtnText">Enter Free Roam (WASD / Mouse)</span>
+            <span id="roamBtnText">Awaken Spirit Flight (WASD / Click)</span>
           </button>
-          <span class="relic-counter" id="relicCounter">Beacons Attuned: 0 / 6</span>
+          <span class="relic-counter" id="relicCounter">Shrines Lit: 0 / 6</span>
         </div>
       </div>
 
-      <!-- Editorial World Overlay Content (Fades gently during Free Roam) -->
       <div class="world-hero-content" id="worldHeroContent">
-        <p class="hero-eyebrow">ENCRYPTED DOWNLOAD INFRASTRUCTURE • ZERO STREAMING</p>
-        <h1 class="hero-title">Traverse the Lost Archive</h1>
-        <p class="hero-latin-title">VORTEX_RUSSIAN • VORTEX_GERMAN • VORTEX_BL</p>
+        <div class="hero-editorial-rule">
+          <span>NOCTURNAL ARCHIVE</span>
+          <span class="rule-line"></span>
+          <span>VORTEX_RUSSIAN • VORTEX_GERMAN • VORTEX_BL</span>
+        </div>
+        <h1 class="hero-title">Where Forgotten Cinema<br /><em>Drifts Above the Mist</em></h1>
         <p class="hero-synopsis">
-          An endless nocturnal world of sovereign storage monoliths and forgotten cinema libraries.
-          Glide across the mist to attune with distant server sanctuaries, lease private vault space, or pull direct archives at full line speed.
+          Glide across an uncharted sea of clouds and ancient server monoliths. Screen any preserved film directly within the vault, pull raw files from sovereign nodes, or ascend to the Forge to engrave your own archives.
         </p>
 
         <div class="hero-actions">
           <a href="#vaultSection" class="btn-primary-crimson">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span>Browse Download Vaults</span>
+            <span>Enter Screening &amp; Download Vault</span>
           </a>
-
-          <a href="#rentalSection" class="btn-secondary-brass">
-            <span>Lease Server Space</span>
+          <a href="servers.html" class="btn-secondary-brass">
+            <span>Lease Server Partition</span>
           </a>
-
           <button class="btn-ghost-compass" id="focusRoamHintBtn">
-            <span>✦ Explore Realms</span>
+            <span>✦ Fly Across World</span>
           </button>
         </div>
       </div>
 
-      <!-- Interactive Beacon Prompt inside Free Roam -->
+      <!-- Free Roam Shrine Prompt -->
       <div class="beacon-prompt hidden" id="beaconPrompt">
-        <span class="beacon-type" id="beaconPromptType">SANCTUARY MONOLITH</span>
+        <span class="mono-tag" id="beaconPromptType">SANCTUARY</span>
         <h3 id="beaconPromptTitle">Vortex_russian</h3>
-        <p id="beaconPromptDesc">High-bandwidth northern vault. Click or press [E] to interact.</p>
-        <button class="btn-primary-crimson btn-sm" id="beaconActionBtn">Open Sanctuary [E]</button>
+        <p id="beaconPromptDesc">Northern Citadel node.</p>
+        <button class="btn-primary-crimson btn-sm" id="beaconActionBtn">Commune [E]</button>
       </div>
     </section>
 
     <!-- =========================================================
-         ACTIVE SERVER NODES TELEMETRY
+         GATEWAY TELEMETRY LEDGER
          ========================================================= -->
-    <section class="server-telemetry" aria-label="Server Nodes Status">
+    <section class="server-telemetry" aria-label="Server Nodes">
       <div class="telemetry-inner">
         <div class="telemetry-label">
           <span class="status-led"></span>
-          <span>Preferred Download Gate:</span>
+          <span>Active Mirror Gate:</span>
         </div>
-
-        <!-- Dynamically rendered from VORTEX_SERVERS in script.js -->
         <div class="server-nodes" id="serverNodes"></div>
-
-        <div class="archive-counter" id="archiveCounter">0 Payloads Indexed</div>
+        <div class="archive-counter" id="archiveCounter">0 Entries</div>
       </div>
     </section>
 
     <!-- =========================================================
-         MASTER DOWNLOADABLE LIBRARIES
-         ========================================================= -->
-    <section class="realm-section" id="librariesSection">
-      <div class="section-header-bar">
-        <div>
-          <span class="classification-tag">CURATED COLLECTIONS</span>
-          <h2 class="section-heading">Downloadable Master Libraries</h2>
-          <p class="section-desc">Complete multi-archive packs hosted across Vortex_russian, Vortex_german, and Vortex_bl.</p>
-        </div>
-        <span class="section-sub" id="libraryCountLabel">6 Libraries Online</span>
-      </div>
-
-      <div class="libraries-grid" id="librariesGrid">
-        <!-- Rendered dynamically from VORTEX_LIBRARIES -->
-      </div>
-    </section>
-
-    <!-- =========================================================
-         MEDIA ARCHIVE (Movies, Series, Anime, Cartoons)
+         MEDIA ARCHIVE + IN-PAGE VIDEO & FILE SANCTUARY
          ========================================================= -->
     <section class="realm-section" id="vaultSection">
       <div class="vault-controls-bar">
         <div>
-          <span class="classification-tag">DIRECT PAYLOAD INDEX</span>
-          <h2 class="section-heading" id="currentCategoryTitle">All Downloadable Media</h2>
-          <span class="section-sub" id="activeServerDisplay">Active Mirror Gate: Vortex_russian</span>
+          <span class="mono-tag">II // SCREENING &amp; EXTRACTION VAULT</span>
+          <h2 class="section-heading" id="currentCategoryTitle">The Complete Archive</h2>
+          <span class="section-sub" id="activeServerDisplay">Routed via Vortex_russian</span>
         </div>
 
         <div class="controls-right">
-          <!-- Category Pills -->
           <div class="category-tabs" role="tablist">
             <button class="cat-tab active" data-category="all">All</button>
             <button class="cat-tab" data-category="movie">Movies</button>
@@ -179,312 +148,162 @@
           </div>
 
           <div class="filter-group">
-            <label for="qualityFilter">Format:</label>
-            <select id="qualityFilter" class="vault-select">
+            <select id="qualityFilter" class="vault-select" aria-label="Filter by Quality">
               <option value="all">All Formats</option>
               <option value="4K">4K REMUX</option>
-              <option value="1080p">1080p BluRay</option>
-              <option value="720p">720p Archive</option>
+              <option value="1080p">1080p Master</option>
+              <option value="720p">720p Relic</option>
             </select>
           </div>
 
           <div class="filter-group">
-            <label for="sortFilter">Order:</label>
-            <select id="sortFilter" class="vault-select">
-              <option value="default">Archive Order</option>
-              <option value="year-desc">Newest First</option>
-              <option value="size-desc">Largest Size</option>
+            <select id="sortFilter" class="vault-select" aria-label="Sort Order">
+              <option value="default">Curated Order</option>
+              <option value="year-desc">Newest Release</option>
+              <option value="size-desc">Largest Payload</option>
             </select>
           </div>
         </div>
       </div>
 
-      <div class="vault-grid" id="vaultGrid">
-        <!-- Rendered dynamically -->
+      <!-- IN-PAGE SCREENING & FILE VAULT PANEL (Opens directly inside the page!) -->
+      <div class="inline-sanctuary hidden" id="inlineSanctuary" aria-live="polite">
+        <div class="sanctuary-topbar">
+          <div class="sanctuary-id-strip">
+            <span class="mono-tag" id="inlineCode">VTX-101</span>
+            <span class="sanctuary-cat" id="inlineType">MOVIE</span>
+            <span class="sanctuary-sep">/</span>
+            <span id="inlineYear">2025</span>
+            <span class="sanctuary-sep">/</span>
+            <span id="inlineQuality">4K</span>
+            <span class="sanctuary-sep">/</span>
+            <span class="brass-text" id="inlineSize">14.6 GB</span>
+          </div>
+          <button class="btn-close-inline" id="closeInlineBtn" aria-label="Close Screening Panel">Close Chamber ✕</button>
+        </div>
+
+        <div class="sanctuary-workspace">
+          <!-- Left: Embedded Video Player on the Same Page -->
+          <div class="sanctuary-cinema-col">
+            <div class="inline-player-frame" id="inlinePlayerFrame">
+              <div class="player-curtain" id="inlinePlayerCurtain">
+                <img id="inlinePosterBackdrop" src="" alt="" />
+                <div class="curtain-vignette"></div>
+                <button class="btn-awaken-stream" id="inlinePlayBtn">
+                  <span class="play-diamond">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </span>
+                  <span class="play-label">Begin In-Page Projection</span>
+                </button>
+              </div>
+              <div class="inline-video-mount hidden" id="inlineVideoMount"></div>
+            </div>
+
+            <div class="inline-editorial-meta">
+              <h3 class="inline-title" id="inlineTitle">Title</h3>
+              <p class="inline-subtitle" id="inlineSubtitle">SUBTITLE</p>
+              <p class="inline-desc" id="inlineDesc">Synopsis...</p>
+            </div>
+          </div>
+
+          <!-- Right: Files, Episodes & Server Mirrors on the Same Page -->
+          <div class="sanctuary-files-col">
+            <div class="files-col-header">
+              <h4>Vault Directory &amp; Mirrors</h4>
+              <code class="checksum-pill" id="inlineChecksum">SHA256: 0000...0000</code>
+            </div>
+
+            <!-- Episodes / Files List -->
+            <div class="inline-episodes-block hidden" id="inlineEpisodesBlock">
+              <div class="block-label">
+                <span>FILES &amp; EPISODES (CLICK TO PLAY OR PULL)</span>
+                <span id="inlineEpisodesCount">0 Items</span>
+              </div>
+              <div class="inline-episodes-list" id="inlineEpisodesList"></div>
+            </div>
+
+            <!-- Server Download Mirrors -->
+            <div class="inline-mirrors-block">
+              <div class="block-label">
+                <span>DIRECT SERVER MIRRORS</span>
+                <span id="inlineActiveGate">Vortex_russian</span>
+              </div>
+              <div class="inline-mirrors-list" id="inlineMirrorsList"></div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <!-- Cinema Plates Grid -->
+      <div class="vault-grid" id="vaultGrid"></div>
 
       <div class="empty-state hidden" id="emptyState">
         <div class="empty-sigil">❖</div>
-        <h3>No matching payloads found in this sector</h3>
-        <p>Adjust your search query or reset the format and category filters.</p>
-        <button class="btn-secondary-brass" id="clearFiltersBtn">Reset Archive Filters</button>
+        <h3>The Mist Reveals Nothing Here</h3>
+        <p>No archives match your current filter criteria.</p>
+        <button class="btn-secondary-brass" id="clearFiltersBtn">Restore Full Archive</button>
       </div>
     </section>
 
     <!-- =========================================================
-         SERVER SPACE RENTAL & TIERED PACKAGES
+         EDITORIAL PORTALS TO LINKED PAGES
          ========================================================= -->
-    <section class="realm-section rental-chamber" id="rentalSection">
-      <div class="section-header-bar">
-        <div>
-          <span class="classification-tag">STORAGE LEASING // DEDICATED NODES</span>
-          <h2 class="section-heading">Server Space &amp; Vault Packages</h2>
-          <p class="section-desc">Lease isolated encrypted partitions on Vortex_russian, Vortex_german, or Vortex_bl.</p>
-        </div>
+    <section class="realm-section portal-triptych">
+      <div class="triptych-header">
+        <span class="mono-tag">III // INTERCONNECTED REALMS</span>
+        <h2 class="section-heading">Ascend to Deeper Chambers</h2>
       </div>
 
-      <!-- Preset Packages -->
-      <div class="plans-grid" id="plansGrid">
-        <!-- Rendered dynamically from VORTEX_PLANS -->
-      </div>
+      <div class="triptych-grid">
+        <a href="libraries.html" class="triptych-slab">
+          <span class="roman-numeral">I</span>
+          <h3>Grand Libraries</h3>
+          <p>Explore multi-terabyte cinema, anime, and cartoon preservation packs with expandable file trees.</p>
+          <span class="slab-link">Enter Libraries →</span>
+        </a>
 
-      <!-- Custom Server Space Configurator -->
-      <div class="custom-rental-panel">
-        <div class="rental-panel-header">
-          <div>
-            <span class="classification-tag">BESPOKE ALLOCATION</span>
-            <h3>Custom Server Space Configurator</h3>
-            <p>Tailor exact storage capacity, preferred host node, and lease duration.</p>
-          </div>
-          <div class="estimated-price-box">
-            <span class="price-caption">ESTIMATED LEASE</span>
-            <strong id="customPriceDisplay">$24.00 / mo</strong>
-          </div>
-        </div>
+        <a href="servers.html" class="triptych-slab">
+          <span class="roman-numeral">II</span>
+          <h3>Servers &amp; Leasing</h3>
+          <p>Inspect Vortex_russian, Vortex_german &amp; Vortex_bl, lease custom partitions, or dispatch fast protocols.</p>
+          <span class="slab-link">Configure Space →</span>
+        </a>
 
-        <div class="configurator-grid">
-          <div class="config-control">
-            <label for="rentalServerSelect">Target Server Node</label>
-            <select id="rentalServerSelect" class="vault-select full-width"></select>
-          </div>
-
-          <div class="config-control">
-            <label for="rentalDurationSelect">Lease Duration</label>
-            <select id="rentalDurationSelect" class="vault-select full-width">
-              <option value="1" data-discount="1">1 Month (Standard)</option>
-              <option value="3" data-discount="0.9">3 Months (10% Off)</option>
-              <option value="12" data-discount="0.78">12 Months (22% Off)</option>
-            </select>
-          </div>
-
-          <div class="config-control">
-            <label for="rentalTierSelect">Encryption &amp; Redundancy</label>
-            <select id="rentalTierSelect" class="vault-select full-width">
-              <option value="1">Standard AES-256 Vault</option>
-              <option value="1.25">Dual-Mirror Redundancy (+25%)</option>
-              <option value="1.5">Zero-Knowledge Tri-Node (+50%)</option>
-            </select>
-          </div>
-
-          <div class="config-control slider-control">
-            <div class="slider-top">
-              <label for="storageSlider">Allocated Space:</label>
-              <strong id="storageValueDisplay">4 TB</strong>
-            </div>
-            <input type="range" id="storageSlider" min="1" max="50" value="4" step="1" />
-            <div class="slider-scale">
-              <span>1 TB</span>
-              <span>15 TB</span>
-              <span>30 TB</span>
-              <span>50 TB</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="configurator-footer">
-          <div class="specs-summary" id="customSpecsSummary">
-            Node: Vortex_russian • 4 TB NVMe/Cold Hybrid • 10 Gbps Unmetered Port
-          </div>
-          <button class="btn-primary-crimson" id="reserveCustomBtn">Reserve Server Partition</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         FAST SERVICES (Express Conduits)
-         ========================================================= -->
-    <section class="realm-section" id="servicesSection">
-      <div class="section-header-bar">
-        <div>
-          <span class="classification-tag">EXPRESS PROTOCOLS</span>
-          <h2 class="section-heading">Fast Server Services</h2>
-          <p class="section-desc">On-demand acceleration, remote mirroring, and encrypted cold archiving.</p>
-        </div>
-      </div>
-
-      <div class="services-grid" id="servicesGrid">
-        <!-- Rendered dynamically from VORTEX_FAST_SERVICES -->
+        <a href="upload.html" class="triptych-slab">
+          <span class="roman-numeral">III</span>
+          <h3>The Forge</h3>
+          <p>Deploy new films, series episodes, or mirror links directly into the archive with live preview.</p>
+          <span class="slab-link">Open The Forge →</span>
+        </a>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="vault-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="brand-title">VORTEX</span>
-        <p>Sovereign open-world download sanctuary &amp; private server leasing across Vortex_russian, Vortex_german, and Vortex_bl.</p>
+        <p>Classical open-world cinema archive &amp; sovereign server network.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Archive</a>
+        <a href="libraries.html">Libraries</a>
+        <a href="servers.html">Servers</a>
+        <a href="upload.html">The Forge</a>
       </div>
       <div class="footer-meta">
-        <span>DOWNLOAD-ONLY PROTOCOL</span>
+        <span>VORTEX_RUSSIAN</span>
         <span>•</span>
-        <span>ENCRYPTED PARTITIONS</span>
+        <span>VORTEX_GERMAN</span>
         <span>•</span>
-        <span>© VORTEX SANCTUM</span>
+        <span>VORTEX_BL</span>
       </div>
     </div>
   </footer>
 
-  <!-- =========================================================
-       DOWNLOAD MANIFEST MODAL (No Video Player — Download Only)
-       ========================================================= -->
-  <div class="modal-backdrop" id="downloadModal" aria-hidden="true">
-    <div class="modal-dialog manifest-dialog" role="dialog" aria-modal="true">
-      <button class="modal-close" id="closeDownloadModal" aria-label="Close">✕</button>
-
-      <div class="manifest-banner">
-        <img id="modalBannerImg" src="" alt="" />
-        <div class="manifest-banner-veil"></div>
-        <div class="manifest-banner-content">
-          <div class="details-meta-line">
-            <span class="code-pill" id="modalCode">VTX-000</span>
-            <span class="type-pill" id="modalType">Movie</span>
-            <span class="rating-pill" id="modalQuality">4K REMUX</span>
-            <span id="modalYear">2025</span>
-            <span id="modalSize">6.4 GB</span>
-          </div>
-          <h2 class="details-title" id="modalTitle">Payload Title</h2>
-          <p class="details-latin" id="modalSubtitle">ARCHIVE MANIFEST</p>
-        </div>
-      </div>
-
-      <div class="manifest-body">
-        <p class="details-desc" id="modalDesc">Description...</p>
-
-        <div class="integrity-bar">
-          <div>
-            <span class="integrity-label">SHA-256 CHECKSUM:</span>
-            <code id="modalChecksum">8f4e9c21b0...d77a19c3</code>
-          </div>
-          <span class="active-node-note" id="modalActiveServer">Selected Gate: Vortex_russian</span>
-        </div>
-
-        <!-- Episode / Pack Files List (for Series, Anime, or Libraries) -->
-        <div class="episodes-section hidden" id="packFilesSection">
-          <div class="sub-bar">
-            <h3>Individual Files &amp; Episodes in This Vault</h3>
-            <span id="packFilesCount">0 Files</span>
-          </div>
-          <div class="pack-files-list" id="packFilesList"></div>
-        </div>
-
-        <!-- Direct Server Mirrors -->
-        <div class="mirrors-section">
-          <div class="sub-bar">
-            <h3>Direct Server Download Mirrors</h3>
-            <span>Zero-Throttling Encrypted Links</span>
-          </div>
-          <div class="mirrors-grid" id="mirrorsGrid"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       DEPLOY NEW FILE MODAL (Local + JSON Generator)
-       ========================================================= -->
-  <div class="modal-backdrop" id="uploadModal" aria-hidden="true">
-    <div class="modal-dialog upload-dialog" role="dialog" aria-modal="true">
-      <button class="modal-close" id="closeUploadModal" aria-label="Close">✕</button>
-
-      <div class="upload-header">
-        <span class="classification-tag">TERMINAL // PAYLOAD INDEXER</span>
-        <h2>Index New Downloadable File</h2>
-        <p>Add your own media name, poster, and server download URL. You can also copy the JSON snippet directly into <code>script.js</code>.</p>
-      </div>
-
-      <form id="uploadForm" class="upload-form">
-        <div class="form-row">
-          <div class="form-field">
-            <label for="upTitle">Title *</label>
-            <input type="text" id="upTitle" required placeholder="e.g. Citadel of Ash" />
-          </div>
-          <div class="form-field">
-            <label for="upSub">Edition / Subtitle</label>
-            <input type="text" id="upSub" placeholder="DIRECTOR'S ARCHIVE CUT" />
-          </div>
-        </div>
-
-        <div class="form-row three-cols">
-          <div class="form-field">
-            <label for="upCategory">Category *</label>
-            <select id="upCategory" required>
-              <option value="movie">Movie</option>
-              <option value="series">Series</option>
-              <option value="anime">Anime</option>
-              <option value="cartoon">Cartoon</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="upYear">Year</label>
-            <input type="number" id="upYear" value="2026" min="1920" max="2035" />
-          </div>
-          <div class="form-field">
-            <label for="upQuality">Quality</label>
-            <select id="upQuality">
-              <option value="4K">4K</option>
-              <option value="1080p" selected>1080p</option>
-              <option value="720p">720p</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-field">
-            <label for="upPoster">Poster Image URL</label>
-            <input type="url" id="upPoster" placeholder="https://..." />
-          </div>
-          <div class="form-field">
-            <label for="upSize">File Size *</label>
-            <input type="text" id="upSize" required value="3.2 GB" placeholder="3.2 GB" />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-field">
-            <label for="upServer">Host Server</label>
-            <select id="upServer"></select>
-          </div>
-          <div class="form-field">
-            <label for="upDownload">Direct Download URL *</label>
-            <input type="url" id="upDownload" required placeholder="https://server.com/files/archive.mkv" />
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="upDesc">Archive Synopsis</label>
-          <textarea id="upDesc" rows="3" placeholder="Brief description of the downloadable archive..."></textarea>
-        </div>
-
-        <div class="upload-actions">
-          <button type="submit" class="btn-primary-crimson">Publish to Archive</button>
-          <button type="button" class="btn-secondary-brass" id="copyCodeBtn">Copy JSON for script.js</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       ORDER / LEASE RECEIPT MODAL
-       ========================================================= -->
-  <div class="modal-backdrop" id="leaseModal" aria-hidden="true">
-    <div class="modal-dialog lease-dialog" role="dialog" aria-modal="true">
-      <button class="modal-close" id="closeLeaseModal" aria-label="Close">✕</button>
-      <div class="lease-header">
-        <span class="classification-tag">SANCTUM CONTRACT // CONFIRMED</span>
-        <h2 id="leaseModalTitle">Partition Allocation Request</h2>
-        <p id="leaseModalDesc">Your dedicated storage reservation has been generated.</p>
-      </div>
-      <div class="lease-summary-box" id="leaseSummaryBox"></div>
-      <div class="lease-footer">
-        <button class="btn-primary-crimson" id="confirmLeaseBtn">Confirm &amp; Provision Token</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Floating Toast -->
   <div class="vault-toast" id="vaultToast" role="status"></div>
-
   <script src="script.js"></script>
 </body>
 </html>
