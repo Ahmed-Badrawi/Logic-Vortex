@@ -1,139 +1,342 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logic Vortex // Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VORTEX // الأرشيف المفقود</title>
+
+  <!-- خطوط كلاسيكية وعصرية راقية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- نسيج سينمائي خفيف للخلفية -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="ambient-vignette" aria-hidden="true"></div>
 
-    <div id="cursor-dot"></div>
-    <div id="cursor-ring"></div>
+  <!-- الشريط العلوي -->
+  <header class="vault-header" id="vaultHeader">
+    <div class="header-inner">
+      <!-- الشعار -->
+      <a href="#" class="brand" id="resetHomeBtn" aria-label="VORTEX الرئيسية">
+        <span class="brand-emblem">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
+            <path d="M20 4C28.8366 4 36 11.1634 36 20C36 25.5 32.5 30 27 32C22 33.8 16 32 13 27.5C10.5 23.8 11.5 18 15.5 15.5C18.8 13.5 23 14.8 24.5 18C25.7 20.5 24.2 23.5 21.5 24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="2.2" fill="#9e1b24"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">VORTEX</span>
+          <span class="brand-sub">العالم التائه • خادم 09</span>
+        </span>
+      </a>
 
-    <audio id="bg-music" loop>
-        <source src="red_vortex_audio.mp3" type="audio/mp3">
-    </audio>
-    <audio id="click-sound">
-        <source src="click_sound.mp3" type="audio/mp3">
-    </audio>
+      <!-- التصنيفات -->
+      <nav class="main-nav" aria-label="التصنيفات">
+        <button class="nav-link active" data-category="all">الأرشيف الكامل</button>
+        <button class="nav-link" data-category="movie">أفلام</button>
+        <button class="nav-link" data-category="series">مسلسلات</button>
+        <button class="nav-link" data-category="anime">أنمي</button>
+        <button class="nav-link" data-category="cartoon">كرتون</button>
+        <button class="nav-link" data-category="video">فيديوهات</button>
+      </nav>
 
-    <div class="audio-controls hidden" id="audio-panel">
-        <button class="audio-btn" id="mute-btn"><i class="fa-solid fa-volume-high"></i></button>
-        <span class="audio-status-text">AUDIO_ON</span>
-    </div>
-
-    <div class="video-bg">
-        <video autoplay muted loop playsinline id="main-video">
-            <source src="red_vortex_video.mp4" type="video/mp4">
-        </video>
-        <div class="red-overlay"></div>
-        <div class="scanlines"></div>
-    </div>
-
-    <div id="intro">
-        <div class="intro-box">
-            <h1 class="glitch" data-text="LOGIC VORTEX">LOGIC VORTEX</h1>
-            <p class="sys-msg">INITIALIZING SECURE VORTEX CORE...</p>
-            <button id="enter-btn">ENTER SYSTEM</button>
+      <!-- أدوات البحث والرفع -->
+      <div class="header-actions">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20L16.65 16.65"></path>
+          </svg>
+          <input type="search" id="searchInput" placeholder="ابحث في الأرشيف أو رقم الملف..." autocomplete="off" />
         </div>
-    </div>
 
-    <div id="main-content" class="hidden">
-        
-        <div class="top-bar">
-            <div><span class="red-txt">CORE_STATUS:</span> OPERATIONAL</div>
-            <div class="top-bar-center">LOGIC_VORTEX_OS_V.2.0.26</div>
-            <div class="lang-switch">
-                <button class="lang-btn" id="translate-btn"><i class="fa-solid fa-language"></i> EN</button>
+        <button class="btn-upload" id="openUploadModalBtn" title="رفع أو إضافة رابط للسيرفر">
+          <span class="pulse-dot"></span>
+          <span>رفع للسيرفر</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- الواجهة الرئيسية للعمل المميز -->
+    <section class="hero-stage" id="heroStage">
+      <div class="hero-backdrop" id="heroBackdrop"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <div class="hero-meta-top">
+          <span class="classification-tag" id="heroCode">ملف سري // VTX-001</span>
+          <span class="divider-dot">•</span>
+          <span class="server-badge" id="heroQuality">4K REMUX</span>
+          <span class="divider-dot">•</span>
+          <span id="heroYear">2025</span>
+        </div>
+
+        <h1 class="hero-title" id="heroTitle">ظلال المحيط الميت</h1>
+        <p class="hero-latin-title" id="heroLatinTitle">SHADOWS OF THE DEAD ABYSS</p>
+
+        <p class="hero-synopsis" id="heroSynopsis">
+          في أعماق محطة منسية تحت بحر الشمال، يعثر طاقم التنقيب على إشارة مشفرة تسبق وجود البشرية. ما يبدأ كرحلة استكشافية يتحول إلى سباق للنجاة من كيان لا يترك أثراً خلفه.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary-crimson" id="heroWatchBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span>دخول البث المباشر</span>
+          </button>
+
+          <button class="btn-secondary-brass" id="heroDownloadBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>مرايا التحميل</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط حالة السيرفرات -->
+    <section class="server-telemetry" aria-label="حالة خوادم المنصة">
+      <div class="telemetry-inner">
+        <div class="telemetry-label">
+          <span class="status-led"></span>
+          <span>بوابات الخوادم المتاحة:</span>
+        </div>
+        <div class="server-nodes" id="serverNodes">
+          <button class="node-chip active" data-server="OMEGA-DE">
+            <span class="node-name">NODE // OMEGA-DE</span>
+            <span class="node-ping">24ms • نشط</span>
+          </button>
+          <button class="node-chip" data-server="ABYSS-NL">
+            <span class="node-name">NODE // ABYSS-NL</span>
+            <span class="node-ping">38ms • مستقر</span>
+          </button>
+          <button class="node-chip" data-server="ECLIPSE-SG">
+            <span class="node-name">NODE // ECLIPSE-SG</span>
+            <span class="node-ping">72ms • احتياطي</span>
+          </button>
+        </div>
+        <div class="archive-counter" id="archiveCounter">0 ملفات متاحة</div>
+      </div>
+    </section>
+
+    <!-- شريط الفلاتر والتحكم -->
+    <section class="vault-controls">
+      <div class="controls-left">
+        <h2 class="section-heading" id="currentCategoryTitle">الأرشيف الكامل</h2>
+        <span class="section-sub" id="activeServerDisplay">البوابة المختارة: OMEGA-DE</span>
+      </div>
+
+      <div class="controls-right">
+        <div class="filter-group">
+          <label for="qualityFilter">الجودة:</label>
+          <select id="qualityFilter" class="vault-select">
+            <option value="all">كل الجودات</option>
+            <option value="4K">4K UHD</option>
+            <option value="1080p">1080p HD</option>
+            <option value="720p">720p</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortFilter">الترتيب:</label>
+          <select id="sortFilter" class="vault-select">
+            <option value="default">الترتيب الأرشيفي</option>
+            <option value="year-desc">الأحدث إصداراً</option>
+            <option value="rating-desc">الأعلى تقييماً</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- شبكة العرض -->
+    <section class="vault-grid-wrapper">
+      <div class="vault-grid" id="vaultGrid">
+        <!-- يتم توليد البطاقات تلقائياً عبر JS -->
+      </div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-sigil">❖</div>
+        <h3>لم يُعثر على أي ملف مطابق في هذا القطاع</h3>
+        <p>جرّب تعديل كلمات البحث أو إعادة ضبط فلاتر الجودة والتصنيف.</p>
+        <button class="btn-secondary-brass" id="clearFiltersBtn">إعادة ضبط الأرشيف</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="vault-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-title">VORTEX</span>
+        <p>أرشيف سري لحفظ وبث الأعمال السينمائية، الأنمي، والمسلسلات عبر خوادم مستقلة مشفرة.</p>
+      </div>
+      <div class="footer-meta">
+        <span>ARCHIVE PROTOCOL v4.2</span>
+        <span>•</span>
+        <span>ENCRYPTED MIRRORS</span>
+        <span>•</span>
+        <span>© VORTEX SANCTUM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة المشاهدة والتحميل (Screening Room Modal) -->
+  <div class="modal-backdrop" id="screeningModal" aria-hidden="true">
+    <div class="modal-dialog screening-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeScreeningModal" aria-label="إغلاق">✕</button>
+
+      <div class="screening-layout">
+        <!-- مشغل الفيديو -->
+        <div class="player-stage" id="playerStage">
+          <div class="player-placeholder" id="playerPlaceholder">
+            <img id="modalPosterBackdrop" src="" alt="" />
+            <div class="player-veil"></div>
+            <button class="play-trigger-large" id="startStreamBtn">
+              <span class="play-ring"></span>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <span>بدء تشغيل البث من الخادم</span>
+            </button>
+          </div>
+          <!-- هنا يتم حقن <video> أو <iframe> -->
+          <div class="video-container hidden" id="videoContainer"></div>
+        </div>
+
+        <!-- تفاصيل العمل والحلقات والتحميل -->
+        <div class="screening-details">
+          <div class="details-header">
+            <div class="details-meta-line">
+              <span class="code-pill" id="modalCode">VTX-000</span>
+              <span class="type-pill" id="modalType">فيلم</span>
+              <span class="rating-pill" id="modalRating">★ 8.7</span>
+              <span id="modalYear">2025</span>
+              <span id="modalDuration">124 د</span>
             </div>
+            <h2 class="details-title" id="modalTitle">عنوان العمل</h2>
+            <p class="details-latin" id="modalLatin">LATIN TITLE</p>
+            <p class="details-desc" id="modalDesc">وصف العمل...</p>
+          </div>
+
+          <!-- قسم الحلقات (يظهر للمسلسلات والأنمي فقط) -->
+          <div class="episodes-section hidden" id="episodesSection">
+            <div class="sub-bar">
+              <h3>قائمة الحلقات المتوفرة</h3>
+              <span id="episodesCount">0 حلقات</span>
+            </div>
+            <div class="episodes-list" id="episodesList"></div>
+          </div>
+
+          <!-- قسم سيرفرات التحميل المباشر -->
+          <div class="mirrors-section">
+            <div class="sub-bar">
+              <h3>روابط التحميل من السيرفرات</h3>
+              <span class="active-node-note" id="modalActiveServer">السيرفر: OMEGA-DE</span>
+            </div>
+            <div class="mirrors-grid" id="mirrorsGrid"></div>
+          </div>
         </div>
-
-        <div class="main-layout">
-            <aside class="sidebar">
-                <a href="#" class="nav-link">
-                    <div class="nav-item active">
-                        <i class="fa-solid fa-terminal"></i> PROJECTS
-                    </div>
-                </a>
-                <a href="#" class="nav-link">
-                    <div class="nav-item">
-                        <i class="fa-solid fa-user-secret"></i> ABOUT_ME
-                    </div>
-                </a>
-                <a href="#" class="nav-link">
-                    <div class="nav-item">
-                        <i class="fa-solid fa-network-wired"></i> CONNECT
-                    </div>
-                </a>
-
-                <div class="status-box">
-                    <p class="sys-msg" style="margin:0; font-size:0.7rem;">SYSTEM_NODE: ACTIVE</p>
-                </div>
-            </aside>
-
-            <main class="content-area">
-                
-                <div class="banner-container">
-                    <video autoplay muted loop playsinline class="banner-video">
-                        <source src="red_1_vortex_video.mp4" type="video/mp4">
-                    </video>
-                    <div class="banner-overlay">
-                        <h2 class="banner-title">VORTEX_STATION</h2>
-                        <p class="banner-subtitle">Where pure logic shapes digital chaos into structural excellence.</p>
-                    </div>
-                </div>
-
-                <h3 class="area-header">> ACCESSING_REPOSITORY_ // PROJECT_FILES</h3>
-                
-                <div class="file-grid">
-                    <div class="file-card">
-                        <div class="file-icon"><i class="fa-solid fa-box-archive"></i></div>
-                        <div class="file-details">
-                            <span class="name">E-Commerce Cyber Platform</span>
-                            <span class="size">React.js / Node.js / MongoDB</span>
-                        </div>
-                        <a href="#" class="dl-btn">EXECUTE_VIEW</a>
-                    </div>
-
-                    <div class="file-card">
-                        <div class="file-icon"><i class="fa-solid fa-chart-line"></i></div>
-                        <div class="file-details">
-                            <span class="name">Realtime Predictive Analytics Dashboard</span>
-                            <span class="size">Vue.js / TailwindCSS / Python</span>
-                        </div>
-                        <a href="#" class="dl-btn">EXECUTE_VIEW</a>
-                    </div>
-
-                    <div class="file-card">
-                        <div class="file-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                        <div class="file-details">
-                            <span class="name">Automated Cloud Infrastructure Monitor</span>
-                            <span class="size">Go / Docker / AWS Lambda</span>
-                        </div>
-                        <a href="#" class="dl-btn">EXECUTE_VIEW</a>
-                    </div>
-                </div>
-
-                <div class="portal-section">
-                    <h3 class="area-header">> SYSTEM_EXIT_PORTAL</h3>
-                    <a href="https://www.virustotal.com/gui/home/upload" class="portal-link">
-                        <img src="red_1_vortex_image.jpg" alt="Portal" class="portal-img">
-                        <div class="portal-txt">ACCESS NEXT DIMENSION</div>
-                    </a>
-                </div>
-
-            </main>
-        </div>
-
-        <div class="bottom-ticker">
-            <marquee behavior="scroll" direction="left">
-                // SYSTEM ALERT: LOGIC VORTEX CYBERNETIC HUB ONLINE // INITIATING INTELLECTUAL STREAM // STANDBY FOR IMMERSIVE DIGITAL INTERACTION // TRANSLATION MATRIX REGISTERED [EN_AR] //
-            </marquee>
-        </div>
+      </div>
     </div>
+  </div>
 
-    <script src="script.js"></script>
+  <!-- نافذة رفع/إضافة عمل جديد للسيرفر -->
+  <div class="modal-backdrop" id="uploadModal" aria-hidden="true">
+    <div class="modal-dialog upload-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeUploadModal" aria-label="إغلاق">✕</button>
+
+      <div class="upload-header">
+        <span class="classification-tag">TERMINAL // UPLOAD</span>
+        <h2>إضافة ملف جديد إلى أرشيف VORTEX</h2>
+        <p>أضف رابط الفيديو والبوستر وسيتم عرضه فوراً في المنصة، مع إمكانية نسخ الكود لملف <code>script.js</code>.</p>
+      </div>
+
+      <form id="uploadForm" class="upload-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="upTitle">اسم العمل (عربي) *</label>
+            <input type="text" id="upTitle" required placeholder="مثال: بوابة العدم" />
+          </div>
+          <div class="form-field">
+            <label for="upLatin">الاسم الأجنبي</label>
+            <input type="text" id="upLatin" placeholder="GATE OF VOID" />
+          </div>
+        </div>
+
+        <div class="form-row three-cols">
+          <div class="form-field">
+            <label for="upCategory">التصنيف *</label>
+            <select id="upCategory" required>
+              <option value="movie">فيلم</option>
+              <option value="series">مسلسل</option>
+              <option value="anime">أنمي</option>
+              <option value="cartoon">كرتون</option>
+              <option value="video">فيديو</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="upYear">السنة</label>
+            <input type="number" id="upYear" value="2026" min="1920" max="2035" />
+          </div>
+          <div class="form-field">
+            <label for="upQuality">الجودة</label>
+            <select id="upQuality">
+              <option value="4K">4K UHD</option>
+              <option value="1080p" selected>1080p HD</option>
+              <option value="720p">720p</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="upPoster">رابط صورة البوستر (URL)</label>
+            <input type="url" id="upPoster" placeholder="https://..." />
+          </div>
+          <div class="form-field">
+            <label for="upVideo">رابط الفيديو (MP4 مباشر أو Embed) *</label>
+            <input type="url" id="upVideo" required placeholder="https://server.com/video.mp4" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="upDownload">رابط التحميل المباشر</label>
+            <input type="url" id="upDownload" placeholder="https://server.com/download/file.mkv" />
+          </div>
+          <div class="form-field">
+            <label for="upSize">حجم الملف</label>
+            <input type="text" id="upSize" value="2.4 GB" placeholder="2.4 GB" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="upDesc">نبذة عن العمل</label>
+          <textarea id="upDesc" rows="3" placeholder="اكتب وصفاً غامضاً للعمل..."></textarea>
+        </div>
+
+        <div class="upload-actions">
+          <button type="submit" class="btn-primary-crimson">إدراج في المنصة الآن</button>
+          <button type="button" class="btn-secondary-brass" id="copyCodeBtn">نسخ كود JSON لوضعه في script.js</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- إشعار عائم -->
+  <div class="vault-toast" id="vaultToast" role="status"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
