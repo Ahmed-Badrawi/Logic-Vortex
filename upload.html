@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VORTEX // The Forge (Deploy &amp; Upload)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="upload">
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <header class="vault-header scrolled" id="vaultHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-emblem">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45"/>
+            <path d="M20 5C28.28 5 35 11.72 35 20C35 25.2 31.8 29.5 26.8 31.3C22 33 16.5 31.2 13.7 27C11.3 23.4 12.2 18 16 15.7C19 13.9 22.8 15 24.2 18C25.3 20.3 24 23 21.4 23.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="2.2" fill="#9e1b24"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">VORTEX</span>
+          <span class="brand-sub">THE FORGE • PAYLOAD DEPLOYMENT</span>
+        </span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-anchor">Realms &amp; Archive</a>
+        <a href="libraries.html" class="nav-anchor">Grand Libraries</a>
+        <a href="servers.html" class="nav-anchor">Servers &amp; Leasing</a>
+        <a href="upload.html" class="nav-anchor active">The Forge (Upload)</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html#vaultSection" class="btn-secondary-brass btn-sm-pad">View Live Archive</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <section class="subpage-banner">
+      <div class="subpage-banner-inner">
+        <span class="mono-tag">ARCHIVE DEPLOYMENT STUDIO</span>
+        <h1 class="subpage-title">The Forge</h1>
+        <p class="subpage-lead">
+          Engrave new movies, series, anime, or cartoons into VORTEX. Everything published here immediately synchronizes with the main Archive and can also be exported as JSON for permanent storage in <code>script.js</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="realm-section forge-layout">
+      <!-- Left: Deployment Form -->
+      <div class="forge-form-panel">
+        <!-- Drag & Drop Local File Inspector -->
+        <div class="drop-zone" id="forgeDropZone">
+          <input type="file" id="forgeFileInput" hidden accept="video/*,.mkv,.zip,.rar,.tar" />
+          <div class="drop-sigil">❖</div>
+          <h3>Drop a Local Video or Archive to Auto-Read Size &amp; Name</h3>
+          <p>Or fill in your remote server stream &amp; mirror links below</p>
+          <button type="button" class="btn-secondary-brass" id="browseFileBtn">Inspect Local File</button>
+        </div>
+
+        <form id="forgeForm" class="upload-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fgTitle">Work Title *</label>
+              <input type="text" id="fgTitle" required placeholder="e.g. Cathedral of Glass" />
+            </div>
+            <div class="form-field">
+              <label for="fgSub">Edition / Subtitle</label>
+              <input type="text" id="fgSub" placeholder="4K RESTORATION • 2026" />
+            </div>
+          </div>
+
+          <div class="form-row three-cols">
+            <div class="form-field">
+              <label for="fgCategory">Category *</label>
+              <select id="fgCategory" required>
+                <option value="movie">Movie</option>
+                <option value="series">Series</option>
+                <option value="anime">Anime</option>
+                <option value="cartoon">Cartoon</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fgYear">Year</label>
+              <input type="number" id="fgYear" value="2026" min="1920" max="2035" />
+            </div>
+            <div class="form-field">
+              <label for="fgQuality">Format / Quality</label>
+              <select id="fgQuality">
+                <option value="4K">4K</option>
+                <option value="1080p" selected>1080p</option>
+                <option value="720p">720p</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fgPoster">Poster Image URL</label>
+              <input type="url" id="fgPoster" placeholder="https://..." />
+            </div>
+            <div class="form-field">
+              <label for="fgSize">Total File Size *</label>
+              <input type="text" id="fgSize" required value="4.2 GB" placeholder="4.2 GB" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fgStream">In-Page Video URL (MP4 / Embed) *</label>
+              <input type="url" id="fgStream" required placeholder="https://server.com/stream/film.mp4" />
+            </div>
+            <div class="form-field">
+              <label for="fgServer">Primary Host Server</label>
+              <select id="fgServer"></select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="fgDownload">Direct Download Mirror URL</label>
+            <input type="url" id="fgDownload" placeholder="https://server.com/download/film.mkv" />
+          </div>
+
+          <div class="form-field">
+            <label for="fgDesc">Synopsis &amp; Archival Notes</label>
+            <textarea id="fgDesc" rows="3" placeholder="Describe the film, series, or archive pack..."></textarea>
+          </div>
+
+          <div class="upload-actions">
+            <button type="submit" class="btn-primary-crimson">Publish to VORTEX Archive</button>
+            <button type="button" class="btn-secondary-brass" id="fgCopyJsonBtn">Copy JSON for script.js</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Live Cinema Plate Preview & User Deployed Ledger -->
+      <div class="forge-preview-col">
+        <div class="preview-box">
+          <span class="mono-tag">LIVE ARCHIVE PLATE PREVIEW</span>
+          <div class="forge-live-card" id="forgeLiveCard">
+            <div class="poster-frame">
+              <div class="card-badges">
+                <span class="badge-cat" id="prevCat">movie</span>
+                <span class="badge-qual" id="prevQual">1080p</span>
+              </div>
+              <img id="prevPosterImg" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" alt="Preview" />
+            </div>
+            <div class="card-info">
+              <h3 class="card-title" id="prevTitle">Untitled Archive</h3>
+              <div class="card-sub">
+                <span id="prevYear">2026</span>
+                <span class="card-size" id="prevSize">4.2 GB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="deployed-list-box">
+          <div class="block-label">
+            <span>YOUR DEPLOYED ENTRIES</span>
+            <button type="button" class="text-danger-btn" id="clearCustomBtn">Clear Local Entries</button>
+          </div>
+          <div id="customDeployedList" class="custom-deployed-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="vault-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-title">VORTEX</span>
+        <p>Classical open-world cinema archive &amp; sovereign server network.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Archive</a>
+        <a href="libraries.html">Libraries</a>
+        <a href="servers.html">Servers</a>
+        <a href="upload.html">The Forge</a>
+      </div>
+      <div class="footer-meta">
+        <span>VORTEX_RUSSIAN</span>
+        <span>•</span>
+        <span>VORTEX_GERMAN</span>
+        <span>•</span>
+        <span>VORTEX_BL</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="vault-toast" id="vaultToast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
