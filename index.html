@@ -1,27 +1,26 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VORTEX // الأرشيف المفقود</title>
+  <title>VORTEX // The Lost Server Realms</title>
 
-  <!-- خطوط كلاسيكية وعصرية راقية -->
+  <!-- Classical & Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- نسيج سينمائي خفيف للخلفية -->
+  <!-- Subtle Film Grain & Vignette -->
   <div class="film-grain" aria-hidden="true"></div>
   <div class="ambient-vignette" aria-hidden="true"></div>
 
-  <!-- الشريط العلوي -->
+  <!-- Top Sanctuary Header -->
   <header class="vault-header" id="vaultHeader">
     <div class="header-inner">
-      <!-- الشعار -->
-      <a href="#" class="brand" id="resetHomeBtn" aria-label="VORTEX الرئيسية">
+      <a href="#worldStage" class="brand" id="resetHomeBtn" aria-label="VORTEX Home">
         <span class="brand-emblem">
           <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
@@ -31,269 +30,400 @@
         </span>
         <span class="brand-text">
           <span class="brand-title">VORTEX</span>
-          <span class="brand-sub">العالم التائه • خادم 09</span>
+          <span class="brand-sub">THE LOST REALMS • DOWNLOAD SANCTUM</span>
         </span>
       </a>
 
-      <!-- التصنيفات -->
-      <nav class="main-nav" aria-label="التصنيفات">
-        <button class="nav-link active" data-category="all">الأرشيف الكامل</button>
-        <button class="nav-link" data-category="movie">أفلام</button>
-        <button class="nav-link" data-category="series">مسلسلات</button>
-        <button class="nav-link" data-category="anime">أنمي</button>
-        <button class="nav-link" data-category="cartoon">كرتون</button>
-        <button class="nav-link" data-category="video">فيديوهات</button>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#worldStage" class="nav-anchor">Open World</a>
+        <a href="#librariesSection" class="nav-anchor">Libraries</a>
+        <a href="#vaultSection" class="nav-anchor">Media Archive</a>
+        <a href="#rentalSection" class="nav-anchor">Server Space</a>
+        <a href="#servicesSection" class="nav-anchor">Fast Services</a>
       </nav>
 
-      <!-- أدوات البحث والرفع -->
       <div class="header-actions">
         <div class="search-box">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
             <circle cx="11" cy="11" r="7"></circle>
             <path d="M20 20L16.65 16.65"></path>
           </svg>
-          <input type="search" id="searchInput" placeholder="ابحث في الأرشيف أو رقم الملف..." autocomplete="off" />
+          <input type="search" id="searchInput" placeholder="Search files, libraries, IDs..." autocomplete="off" />
         </div>
 
-        <button class="btn-upload" id="openUploadModalBtn" title="رفع أو إضافة رابط للسيرفر">
+        <button class="btn-upload" id="openUploadModalBtn" title="Index a new downloadable payload">
           <span class="pulse-dot"></span>
-          <span>رفع للسيرفر</span>
+          <span>Deploy File</span>
         </button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- الواجهة الرئيسية للعمل المميز -->
-    <section class="hero-stage" id="heroStage">
-      <div class="hero-backdrop" id="heroBackdrop"></div>
-      <div class="hero-overlay"></div>
+    <!-- =========================================================
+         OPEN WORLD STAGE (Sky-inspired Dark Celestial Realm)
+         ========================================================= -->
+    <section class="world-stage" id="worldStage">
+      <canvas id="worldCanvas" aria-label="Interactive Open World Map of VORTEX"></canvas>
+      <div class="world-horizon-veil"></div>
 
-      <div class="hero-content">
-        <div class="hero-meta-top">
-          <span class="classification-tag" id="heroCode">ملف سري // VTX-001</span>
-          <span class="divider-dot">•</span>
-          <span class="server-badge" id="heroQuality">4K REMUX</span>
-          <span class="divider-dot">•</span>
-          <span id="heroYear">2025</span>
+      <!-- World HUD Overlay -->
+      <div class="world-hud-top">
+        <div class="realm-coords">
+          <span class="classification-tag" id="realmIndicator">REALM I // THE OBSIDIAN HORIZON</span>
+          <span class="coord-readout" id="coordReadout">POS 000 : 000 • ALT 1,420m</span>
         </div>
 
-        <h1 class="hero-title" id="heroTitle">ظلال المحيط الميت</h1>
-        <p class="hero-latin-title" id="heroLatinTitle">SHADOWS OF THE DEAD ABYSS</p>
+        <div class="world-controls">
+          <button class="btn-roam-toggle" id="toggleRoamBtn">
+            <span class="roam-dot"></span>
+            <span id="roamBtnText">Enter Free Roam (WASD / Mouse)</span>
+          </button>
+          <span class="relic-counter" id="relicCounter">Beacons Attuned: 0 / 6</span>
+        </div>
+      </div>
 
-        <p class="hero-synopsis" id="heroSynopsis">
-          في أعماق محطة منسية تحت بحر الشمال، يعثر طاقم التنقيب على إشارة مشفرة تسبق وجود البشرية. ما يبدأ كرحلة استكشافية يتحول إلى سباق للنجاة من كيان لا يترك أثراً خلفه.
+      <!-- Editorial World Overlay Content (Fades gently during Free Roam) -->
+      <div class="world-hero-content" id="worldHeroContent">
+        <p class="hero-eyebrow">ENCRYPTED DOWNLOAD INFRASTRUCTURE • ZERO STREAMING</p>
+        <h1 class="hero-title">Traverse the Lost Archive</h1>
+        <p class="hero-latin-title">VORTEX_RUSSIAN • VORTEX_GERMAN • VORTEX_BL</p>
+        <p class="hero-synopsis">
+          An endless nocturnal world of sovereign storage monoliths and forgotten cinema libraries.
+          Glide across the mist to attune with distant server sanctuaries, lease private vault space, or pull direct archives at full line speed.
         </p>
 
         <div class="hero-actions">
-          <button class="btn-primary-crimson" id="heroWatchBtn">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
-            <span>دخول البث المباشر</span>
-          </button>
-
-          <button class="btn-secondary-brass" id="heroDownloadBtn">
+          <a href="#vaultSection" class="btn-primary-crimson">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span>مرايا التحميل</span>
+            <span>Browse Download Vaults</span>
+          </a>
+
+          <a href="#rentalSection" class="btn-secondary-brass">
+            <span>Lease Server Space</span>
+          </a>
+
+          <button class="btn-ghost-compass" id="focusRoamHintBtn">
+            <span>✦ Explore Realms</span>
           </button>
         </div>
       </div>
+
+      <!-- Interactive Beacon Prompt inside Free Roam -->
+      <div class="beacon-prompt hidden" id="beaconPrompt">
+        <span class="beacon-type" id="beaconPromptType">SANCTUARY MONOLITH</span>
+        <h3 id="beaconPromptTitle">Vortex_russian</h3>
+        <p id="beaconPromptDesc">High-bandwidth northern vault. Click or press [E] to interact.</p>
+        <button class="btn-primary-crimson btn-sm" id="beaconActionBtn">Open Sanctuary [E]</button>
+      </div>
     </section>
 
-    <!-- شريط حالة السيرفرات -->
-    <section class="server-telemetry" aria-label="حالة خوادم المنصة">
+    <!-- =========================================================
+         ACTIVE SERVER NODES TELEMETRY
+         ========================================================= -->
+    <section class="server-telemetry" aria-label="Server Nodes Status">
       <div class="telemetry-inner">
         <div class="telemetry-label">
           <span class="status-led"></span>
-          <span>بوابات الخوادم المتاحة:</span>
+          <span>Preferred Download Gate:</span>
         </div>
-        <div class="server-nodes" id="serverNodes">
-          <button class="node-chip active" data-server="OMEGA-DE">
-            <span class="node-name">NODE // OMEGA-DE</span>
-            <span class="node-ping">24ms • نشط</span>
-          </button>
-          <button class="node-chip" data-server="ABYSS-NL">
-            <span class="node-name">NODE // ABYSS-NL</span>
-            <span class="node-ping">38ms • مستقر</span>
-          </button>
-          <button class="node-chip" data-server="ECLIPSE-SG">
-            <span class="node-name">NODE // ECLIPSE-SG</span>
-            <span class="node-ping">72ms • احتياطي</span>
-          </button>
-        </div>
-        <div class="archive-counter" id="archiveCounter">0 ملفات متاحة</div>
+
+        <!-- Dynamically rendered from VORTEX_SERVERS in script.js -->
+        <div class="server-nodes" id="serverNodes"></div>
+
+        <div class="archive-counter" id="archiveCounter">0 Payloads Indexed</div>
       </div>
     </section>
 
-    <!-- شريط الفلاتر والتحكم -->
-    <section class="vault-controls">
-      <div class="controls-left">
-        <h2 class="section-heading" id="currentCategoryTitle">الأرشيف الكامل</h2>
-        <span class="section-sub" id="activeServerDisplay">البوابة المختارة: OMEGA-DE</span>
+    <!-- =========================================================
+         MASTER DOWNLOADABLE LIBRARIES
+         ========================================================= -->
+    <section class="realm-section" id="librariesSection">
+      <div class="section-header-bar">
+        <div>
+          <span class="classification-tag">CURATED COLLECTIONS</span>
+          <h2 class="section-heading">Downloadable Master Libraries</h2>
+          <p class="section-desc">Complete multi-archive packs hosted across Vortex_russian, Vortex_german, and Vortex_bl.</p>
+        </div>
+        <span class="section-sub" id="libraryCountLabel">6 Libraries Online</span>
       </div>
 
-      <div class="controls-right">
-        <div class="filter-group">
-          <label for="qualityFilter">الجودة:</label>
-          <select id="qualityFilter" class="vault-select">
-            <option value="all">كل الجودات</option>
-            <option value="4K">4K UHD</option>
-            <option value="1080p">1080p HD</option>
-            <option value="720p">720p</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="sortFilter">الترتيب:</label>
-          <select id="sortFilter" class="vault-select">
-            <option value="default">الترتيب الأرشيفي</option>
-            <option value="year-desc">الأحدث إصداراً</option>
-            <option value="rating-desc">الأعلى تقييماً</option>
-          </select>
-        </div>
+      <div class="libraries-grid" id="librariesGrid">
+        <!-- Rendered dynamically from VORTEX_LIBRARIES -->
       </div>
     </section>
 
-    <!-- شبكة العرض -->
-    <section class="vault-grid-wrapper">
+    <!-- =========================================================
+         MEDIA ARCHIVE (Movies, Series, Anime, Cartoons)
+         ========================================================= -->
+    <section class="realm-section" id="vaultSection">
+      <div class="vault-controls-bar">
+        <div>
+          <span class="classification-tag">DIRECT PAYLOAD INDEX</span>
+          <h2 class="section-heading" id="currentCategoryTitle">All Downloadable Media</h2>
+          <span class="section-sub" id="activeServerDisplay">Active Mirror Gate: Vortex_russian</span>
+        </div>
+
+        <div class="controls-right">
+          <!-- Category Pills -->
+          <div class="category-tabs" role="tablist">
+            <button class="cat-tab active" data-category="all">All</button>
+            <button class="cat-tab" data-category="movie">Movies</button>
+            <button class="cat-tab" data-category="series">Series</button>
+            <button class="cat-tab" data-category="anime">Anime</button>
+            <button class="cat-tab" data-category="cartoon">Cartoons</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="qualityFilter">Format:</label>
+            <select id="qualityFilter" class="vault-select">
+              <option value="all">All Formats</option>
+              <option value="4K">4K REMUX</option>
+              <option value="1080p">1080p BluRay</option>
+              <option value="720p">720p Archive</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="sortFilter">Order:</label>
+            <select id="sortFilter" class="vault-select">
+              <option value="default">Archive Order</option>
+              <option value="year-desc">Newest First</option>
+              <option value="size-desc">Largest Size</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <div class="vault-grid" id="vaultGrid">
-        <!-- يتم توليد البطاقات تلقائياً عبر JS -->
+        <!-- Rendered dynamically -->
       </div>
 
       <div class="empty-state hidden" id="emptyState">
         <div class="empty-sigil">❖</div>
-        <h3>لم يُعثر على أي ملف مطابق في هذا القطاع</h3>
-        <p>جرّب تعديل كلمات البحث أو إعادة ضبط فلاتر الجودة والتصنيف.</p>
-        <button class="btn-secondary-brass" id="clearFiltersBtn">إعادة ضبط الأرشيف</button>
+        <h3>No matching payloads found in this sector</h3>
+        <p>Adjust your search query or reset the format and category filters.</p>
+        <button class="btn-secondary-brass" id="clearFiltersBtn">Reset Archive Filters</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SERVER SPACE RENTAL & TIERED PACKAGES
+         ========================================================= -->
+    <section class="realm-section rental-chamber" id="rentalSection">
+      <div class="section-header-bar">
+        <div>
+          <span class="classification-tag">STORAGE LEASING // DEDICATED NODES</span>
+          <h2 class="section-heading">Server Space &amp; Vault Packages</h2>
+          <p class="section-desc">Lease isolated encrypted partitions on Vortex_russian, Vortex_german, or Vortex_bl.</p>
+        </div>
+      </div>
+
+      <!-- Preset Packages -->
+      <div class="plans-grid" id="plansGrid">
+        <!-- Rendered dynamically from VORTEX_PLANS -->
+      </div>
+
+      <!-- Custom Server Space Configurator -->
+      <div class="custom-rental-panel">
+        <div class="rental-panel-header">
+          <div>
+            <span class="classification-tag">BESPOKE ALLOCATION</span>
+            <h3>Custom Server Space Configurator</h3>
+            <p>Tailor exact storage capacity, preferred host node, and lease duration.</p>
+          </div>
+          <div class="estimated-price-box">
+            <span class="price-caption">ESTIMATED LEASE</span>
+            <strong id="customPriceDisplay">$24.00 / mo</strong>
+          </div>
+        </div>
+
+        <div class="configurator-grid">
+          <div class="config-control">
+            <label for="rentalServerSelect">Target Server Node</label>
+            <select id="rentalServerSelect" class="vault-select full-width"></select>
+          </div>
+
+          <div class="config-control">
+            <label for="rentalDurationSelect">Lease Duration</label>
+            <select id="rentalDurationSelect" class="vault-select full-width">
+              <option value="1" data-discount="1">1 Month (Standard)</option>
+              <option value="3" data-discount="0.9">3 Months (10% Off)</option>
+              <option value="12" data-discount="0.78">12 Months (22% Off)</option>
+            </select>
+          </div>
+
+          <div class="config-control">
+            <label for="rentalTierSelect">Encryption &amp; Redundancy</label>
+            <select id="rentalTierSelect" class="vault-select full-width">
+              <option value="1">Standard AES-256 Vault</option>
+              <option value="1.25">Dual-Mirror Redundancy (+25%)</option>
+              <option value="1.5">Zero-Knowledge Tri-Node (+50%)</option>
+            </select>
+          </div>
+
+          <div class="config-control slider-control">
+            <div class="slider-top">
+              <label for="storageSlider">Allocated Space:</label>
+              <strong id="storageValueDisplay">4 TB</strong>
+            </div>
+            <input type="range" id="storageSlider" min="1" max="50" value="4" step="1" />
+            <div class="slider-scale">
+              <span>1 TB</span>
+              <span>15 TB</span>
+              <span>30 TB</span>
+              <span>50 TB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="configurator-footer">
+          <div class="specs-summary" id="customSpecsSummary">
+            Node: Vortex_russian • 4 TB NVMe/Cold Hybrid • 10 Gbps Unmetered Port
+          </div>
+          <button class="btn-primary-crimson" id="reserveCustomBtn">Reserve Server Partition</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FAST SERVICES (Express Conduits)
+         ========================================================= -->
+    <section class="realm-section" id="servicesSection">
+      <div class="section-header-bar">
+        <div>
+          <span class="classification-tag">EXPRESS PROTOCOLS</span>
+          <h2 class="section-heading">Fast Server Services</h2>
+          <p class="section-desc">On-demand acceleration, remote mirroring, and encrypted cold archiving.</p>
+        </div>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+        <!-- Rendered dynamically from VORTEX_FAST_SERVICES -->
       </div>
     </section>
   </main>
 
-  <!-- التذييل -->
+  <!-- Footer -->
   <footer class="vault-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="brand-title">VORTEX</span>
-        <p>أرشيف سري لحفظ وبث الأعمال السينمائية، الأنمي، والمسلسلات عبر خوادم مستقلة مشفرة.</p>
+        <p>Sovereign open-world download sanctuary &amp; private server leasing across Vortex_russian, Vortex_german, and Vortex_bl.</p>
       </div>
       <div class="footer-meta">
-        <span>ARCHIVE PROTOCOL v4.2</span>
+        <span>DOWNLOAD-ONLY PROTOCOL</span>
         <span>•</span>
-        <span>ENCRYPTED MIRRORS</span>
+        <span>ENCRYPTED PARTITIONS</span>
         <span>•</span>
         <span>© VORTEX SANCTUM</span>
       </div>
     </div>
   </footer>
 
-  <!-- نافذة المشاهدة والتحميل (Screening Room Modal) -->
-  <div class="modal-backdrop" id="screeningModal" aria-hidden="true">
-    <div class="modal-dialog screening-dialog" role="dialog" aria-modal="true">
-      <button class="modal-close" id="closeScreeningModal" aria-label="إغلاق">✕</button>
+  <!-- =========================================================
+       DOWNLOAD MANIFEST MODAL (No Video Player — Download Only)
+       ========================================================= -->
+  <div class="modal-backdrop" id="downloadModal" aria-hidden="true">
+    <div class="modal-dialog manifest-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeDownloadModal" aria-label="Close">✕</button>
 
-      <div class="screening-layout">
-        <!-- مشغل الفيديو -->
-        <div class="player-stage" id="playerStage">
-          <div class="player-placeholder" id="playerPlaceholder">
-            <img id="modalPosterBackdrop" src="" alt="" />
-            <div class="player-veil"></div>
-            <button class="play-trigger-large" id="startStreamBtn">
-              <span class="play-ring"></span>
-              <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-              <span>بدء تشغيل البث من الخادم</span>
-            </button>
+      <div class="manifest-banner">
+        <img id="modalBannerImg" src="" alt="" />
+        <div class="manifest-banner-veil"></div>
+        <div class="manifest-banner-content">
+          <div class="details-meta-line">
+            <span class="code-pill" id="modalCode">VTX-000</span>
+            <span class="type-pill" id="modalType">Movie</span>
+            <span class="rating-pill" id="modalQuality">4K REMUX</span>
+            <span id="modalYear">2025</span>
+            <span id="modalSize">6.4 GB</span>
           </div>
-          <!-- هنا يتم حقن <video> أو <iframe> -->
-          <div class="video-container hidden" id="videoContainer"></div>
+          <h2 class="details-title" id="modalTitle">Payload Title</h2>
+          <p class="details-latin" id="modalSubtitle">ARCHIVE MANIFEST</p>
+        </div>
+      </div>
+
+      <div class="manifest-body">
+        <p class="details-desc" id="modalDesc">Description...</p>
+
+        <div class="integrity-bar">
+          <div>
+            <span class="integrity-label">SHA-256 CHECKSUM:</span>
+            <code id="modalChecksum">8f4e9c21b0...d77a19c3</code>
+          </div>
+          <span class="active-node-note" id="modalActiveServer">Selected Gate: Vortex_russian</span>
         </div>
 
-        <!-- تفاصيل العمل والحلقات والتحميل -->
-        <div class="screening-details">
-          <div class="details-header">
-            <div class="details-meta-line">
-              <span class="code-pill" id="modalCode">VTX-000</span>
-              <span class="type-pill" id="modalType">فيلم</span>
-              <span class="rating-pill" id="modalRating">★ 8.7</span>
-              <span id="modalYear">2025</span>
-              <span id="modalDuration">124 د</span>
-            </div>
-            <h2 class="details-title" id="modalTitle">عنوان العمل</h2>
-            <p class="details-latin" id="modalLatin">LATIN TITLE</p>
-            <p class="details-desc" id="modalDesc">وصف العمل...</p>
+        <!-- Episode / Pack Files List (for Series, Anime, or Libraries) -->
+        <div class="episodes-section hidden" id="packFilesSection">
+          <div class="sub-bar">
+            <h3>Individual Files &amp; Episodes in This Vault</h3>
+            <span id="packFilesCount">0 Files</span>
           </div>
+          <div class="pack-files-list" id="packFilesList"></div>
+        </div>
 
-          <!-- قسم الحلقات (يظهر للمسلسلات والأنمي فقط) -->
-          <div class="episodes-section hidden" id="episodesSection">
-            <div class="sub-bar">
-              <h3>قائمة الحلقات المتوفرة</h3>
-              <span id="episodesCount">0 حلقات</span>
-            </div>
-            <div class="episodes-list" id="episodesList"></div>
+        <!-- Direct Server Mirrors -->
+        <div class="mirrors-section">
+          <div class="sub-bar">
+            <h3>Direct Server Download Mirrors</h3>
+            <span>Zero-Throttling Encrypted Links</span>
           </div>
-
-          <!-- قسم سيرفرات التحميل المباشر -->
-          <div class="mirrors-section">
-            <div class="sub-bar">
-              <h3>روابط التحميل من السيرفرات</h3>
-              <span class="active-node-note" id="modalActiveServer">السيرفر: OMEGA-DE</span>
-            </div>
-            <div class="mirrors-grid" id="mirrorsGrid"></div>
-          </div>
+          <div class="mirrors-grid" id="mirrorsGrid"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- نافذة رفع/إضافة عمل جديد للسيرفر -->
+  <!-- =========================================================
+       DEPLOY NEW FILE MODAL (Local + JSON Generator)
+       ========================================================= -->
   <div class="modal-backdrop" id="uploadModal" aria-hidden="true">
     <div class="modal-dialog upload-dialog" role="dialog" aria-modal="true">
-      <button class="modal-close" id="closeUploadModal" aria-label="إغلاق">✕</button>
+      <button class="modal-close" id="closeUploadModal" aria-label="Close">✕</button>
 
       <div class="upload-header">
-        <span class="classification-tag">TERMINAL // UPLOAD</span>
-        <h2>إضافة ملف جديد إلى أرشيف VORTEX</h2>
-        <p>أضف رابط الفيديو والبوستر وسيتم عرضه فوراً في المنصة، مع إمكانية نسخ الكود لملف <code>script.js</code>.</p>
+        <span class="classification-tag">TERMINAL // PAYLOAD INDEXER</span>
+        <h2>Index New Downloadable File</h2>
+        <p>Add your own media name, poster, and server download URL. You can also copy the JSON snippet directly into <code>script.js</code>.</p>
       </div>
 
       <form id="uploadForm" class="upload-form">
         <div class="form-row">
           <div class="form-field">
-            <label for="upTitle">اسم العمل (عربي) *</label>
-            <input type="text" id="upTitle" required placeholder="مثال: بوابة العدم" />
+            <label for="upTitle">Title *</label>
+            <input type="text" id="upTitle" required placeholder="e.g. Citadel of Ash" />
           </div>
           <div class="form-field">
-            <label for="upLatin">الاسم الأجنبي</label>
-            <input type="text" id="upLatin" placeholder="GATE OF VOID" />
+            <label for="upSub">Edition / Subtitle</label>
+            <input type="text" id="upSub" placeholder="DIRECTOR'S ARCHIVE CUT" />
           </div>
         </div>
 
         <div class="form-row three-cols">
           <div class="form-field">
-            <label for="upCategory">التصنيف *</label>
+            <label for="upCategory">Category *</label>
             <select id="upCategory" required>
-              <option value="movie">فيلم</option>
-              <option value="series">مسلسل</option>
-              <option value="anime">أنمي</option>
-              <option value="cartoon">كرتون</option>
-              <option value="video">فيديو</option>
+              <option value="movie">Movie</option>
+              <option value="series">Series</option>
+              <option value="anime">Anime</option>
+              <option value="cartoon">Cartoon</option>
             </select>
           </div>
           <div class="form-field">
-            <label for="upYear">السنة</label>
+            <label for="upYear">Year</label>
             <input type="number" id="upYear" value="2026" min="1920" max="2035" />
           </div>
           <div class="form-field">
-            <label for="upQuality">الجودة</label>
+            <label for="upQuality">Quality</label>
             <select id="upQuality">
-              <option value="4K">4K UHD</option>
-              <option value="1080p" selected>1080p HD</option>
+              <option value="4K">4K</option>
+              <option value="1080p" selected>1080p</option>
               <option value="720p">720p</option>
             </select>
           </div>
@@ -301,40 +431,58 @@
 
         <div class="form-row">
           <div class="form-field">
-            <label for="upPoster">رابط صورة البوستر (URL)</label>
+            <label for="upPoster">Poster Image URL</label>
             <input type="url" id="upPoster" placeholder="https://..." />
           </div>
           <div class="form-field">
-            <label for="upVideo">رابط الفيديو (MP4 مباشر أو Embed) *</label>
-            <input type="url" id="upVideo" required placeholder="https://server.com/video.mp4" />
+            <label for="upSize">File Size *</label>
+            <input type="text" id="upSize" required value="3.2 GB" placeholder="3.2 GB" />
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-field">
-            <label for="upDownload">رابط التحميل المباشر</label>
-            <input type="url" id="upDownload" placeholder="https://server.com/download/file.mkv" />
+            <label for="upServer">Host Server</label>
+            <select id="upServer"></select>
           </div>
           <div class="form-field">
-            <label for="upSize">حجم الملف</label>
-            <input type="text" id="upSize" value="2.4 GB" placeholder="2.4 GB" />
+            <label for="upDownload">Direct Download URL *</label>
+            <input type="url" id="upDownload" required placeholder="https://server.com/files/archive.mkv" />
           </div>
         </div>
 
         <div class="form-field">
-          <label for="upDesc">نبذة عن العمل</label>
-          <textarea id="upDesc" rows="3" placeholder="اكتب وصفاً غامضاً للعمل..."></textarea>
+          <label for="upDesc">Archive Synopsis</label>
+          <textarea id="upDesc" rows="3" placeholder="Brief description of the downloadable archive..."></textarea>
         </div>
 
         <div class="upload-actions">
-          <button type="submit" class="btn-primary-crimson">إدراج في المنصة الآن</button>
-          <button type="button" class="btn-secondary-brass" id="copyCodeBtn">نسخ كود JSON لوضعه في script.js</button>
+          <button type="submit" class="btn-primary-crimson">Publish to Archive</button>
+          <button type="button" class="btn-secondary-brass" id="copyCodeBtn">Copy JSON for script.js</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- إشعار عائم -->
+  <!-- =========================================================
+       ORDER / LEASE RECEIPT MODAL
+       ========================================================= -->
+  <div class="modal-backdrop" id="leaseModal" aria-hidden="true">
+    <div class="modal-dialog lease-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeLeaseModal" aria-label="Close">✕</button>
+      <div class="lease-header">
+        <span class="classification-tag">SANCTUM CONTRACT // CONFIRMED</span>
+        <h2 id="leaseModalTitle">Partition Allocation Request</h2>
+        <p id="leaseModalDesc">Your dedicated storage reservation has been generated.</p>
+      </div>
+      <div class="lease-summary-box" id="leaseSummaryBox"></div>
+      <div class="lease-footer">
+        <button class="btn-primary-crimson" id="confirmLeaseBtn">Confirm &amp; Provision Token</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast -->
   <div class="vault-toast" id="vaultToast" role="status"></div>
 
   <script src="script.js"></script>
