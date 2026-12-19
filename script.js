@@ -1,31 +1,28 @@
 /* =========================================================================
-   VORTEX — CONFIGURATION & ARCHIVE DATABASE
-   Rename servers, edit storage plans, or paste your own download links below.
+   VORTEX — SHARED DATABASE & MULTI-PAGE ENGINE
+   Edit VORTEX_SERVERS, VORTEX_LIBRARIES, VORTEX_MEDIA, and VORTEX_PLANS below.
    ========================================================================= */
 
-// 1. Server Nodes (Easily renameable anytime)
 const VORTEX_SERVERS = [
-  { id: 'Vortex_russian', region: 'Northern Citadel', ping: '19ms', load: 'Optimal', capacity: '420 TB Free' },
-  { id: 'Vortex_german',  region: 'Central Vault',    ping: '26ms', load: 'Stable',  capacity: '310 TB Free' },
-  { id: 'Vortex_bl',      region: 'Abyssal Edge',     ping: '34ms', load: 'Active',  capacity: '580 TB Free' }
+  { id: 'Vortex_russian', region: 'Northern Citadel', ping: '19ms', load: 'Optimal', capacity: '420 TB Free', port: '25 Gbps' },
+  { id: 'Vortex_german',  region: 'Central Vault',    ping: '26ms', load: 'Stable',  capacity: '310 TB Free', port: '10 Gbps' },
+  { id: 'Vortex_bl',      region: 'Abyssal Edge',     ping: '34ms', load: 'Active',  capacity: '580 TB Free', port: '25 Gbps' }
 ];
 
-// 2. Downloadable Master Libraries
 const VORTEX_LIBRARIES = [
   {
     id: 'LIB-01',
-    code: 'PACK // NOIR-MASTER',
+    roman: 'I',
+    code: 'NOIR-MASTER',
     title: 'Obsidian Noir Cinema Library',
     subtitle: '140 CURATED FILMS • 4K REMUX',
     size: '1.8 TB',
-    filesCount: '140 Archives',
     description: 'Complete archival pack of atmospheric mystery, dark thriller, and neo-noir cinema encoded with lossless audio.',
-    banner: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=80',
     checksum: '9a21f48e7b0c...e881a02f',
     files: [
-      { title: 'Part 01 — Classic Monochrome Vault (42 Films)', size: '610 GB', url: '#download-pack-01' },
-      { title: 'Part 02 — Modern Nocturnal Thrillers (58 Films)', size: '740 GB', url: '#download-pack-02' },
-      { title: 'Part 03 — Rare Director Cuts (40 Films)', size: '450 GB', url: '#download-pack-03' }
+      { title: 'Part 01 — Classic Monochrome Vault (42 Films)', size: '610 GB', url: '#pack-01' },
+      { title: 'Part 02 — Modern Nocturnal Thrillers (58 Films)', size: '740 GB', url: '#pack-02' },
+      { title: 'Part 03 — Rare Director Cuts (40 Films)', size: '450 GB', url: '#pack-03' }
     ],
     mirrors: [
       { server: 'Vortex_russian', format: 'TAR.ZST Master', size: '1.8 TB', url: '#vortex-ru-lib01' },
@@ -35,18 +32,17 @@ const VORTEX_LIBRARIES = [
   },
   {
     id: 'LIB-02',
-    code: 'PACK // ANIME-RELICS',
+    roman: 'II',
+    code: 'ANIME-RELICS',
     title: 'Lost Anime Sanctuary Pack',
     subtitle: '65 COMPLETE SERIES • DUAL AUDIO',
     size: '2.4 TB',
-    filesCount: '890 Episodes',
     description: 'Preserved dark fantasy, cyberpunk, and psychological anime series with dual audio tracks and lossless ASS subtitles.',
-    banner: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1400&q=80',
     checksum: '3c90d11a4f72...b019c441',
     files: [
-      { title: 'Volume A — 1990s Analog Masters', size: '820 GB', url: '#download-anime-a' },
-      { title: 'Volume B — Dark Fantasy Anthology', size: '980 GB', url: '#download-anime-b' },
-      { title: 'Volume C — OVA & Uncut Films', size: '600 GB', url: '#download-anime-c' }
+      { title: 'Volume A — 1990s Analog Masters', size: '820 GB', url: '#anime-a' },
+      { title: 'Volume B — Dark Fantasy Anthology', size: '980 GB', url: '#anime-b' },
+      { title: 'Volume C — OVA & Uncut Films', size: '600 GB', url: '#anime-c' }
     ],
     mirrors: [
       { server: 'Vortex_german',  format: 'HEVC 10-bit', size: '2.4 TB', url: '#vortex-de-lib02' },
@@ -55,17 +51,16 @@ const VORTEX_LIBRARIES = [
   },
   {
     id: 'LIB-03',
-    code: 'PACK // CARTOON-CELL',
+    roman: 'III',
+    code: 'CARTOON-CELL',
     title: 'Classical Animation & Cartoon Vault',
     subtitle: '1930–2024 • RESTORED PRINTS',
     size: '940 GB',
-    filesCount: '310 Titles',
     description: 'Hand-drawn theatrical cartoons, gothic stop-motion features, and restored animated classics preserved in raw fidelity.',
-    banner: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1400&q=80',
     checksum: '77d8a34c1129...f4910e22',
     files: [
-      { title: 'Gothic Stop-Motion Collection', size: '310 GB', url: '#download-toon-1' },
-      { title: 'Restored Celluloid Shorts (1935-1980)', size: '630 GB', url: '#download-toon-2' }
+      { title: 'Gothic Stop-Motion Collection', size: '310 GB', url: '#toon-1' },
+      { title: 'Restored Celluloid Shorts (1935–1980)', size: '630 GB', url: '#toon-2' }
     ],
     mirrors: [
       { server: 'Vortex_russian', format: 'BluRay Remux', size: '940 GB', url: '#vortex-ru-lib03' },
@@ -74,17 +69,16 @@ const VORTEX_LIBRARIES = [
   },
   {
     id: 'LIB-04',
-    code: 'PACK // SERIES-CHRONICLE',
+    roman: 'IV',
+    code: 'SERIES-CHRONICLE',
     title: 'Midnight Mystery Series Archive',
     subtitle: '28 FULL SEASONS • WEB-DL / BLURAY',
     size: '3.1 TB',
-    filesCount: '295 Episodes',
-    description: 'Complete multi-season mystery, occult drama, and sci-fi series bundled cleanly by season for uninterrupted bulk download.',
-    banner: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1400&q=80',
+    description: 'Complete multi-season mystery, occult drama, and sci-fi series bundled cleanly by season for bulk extraction.',
     checksum: '11a0bc9823fe...8840ac10',
     files: [
-      { title: 'Chronicle Pack I — Nordic & European Mystery', size: '1.5 TB', url: '#download-series-1' },
-      { title: 'Chronicle Pack II — Sci-Fi & Anthology', size: '1.6 TB', url: '#download-series-2' }
+      { title: 'Chronicle Pack I — Nordic & European Mystery', size: '1.5 TB', url: '#series-1' },
+      { title: 'Chronicle Pack II — Sci-Fi & Anthology', size: '1.6 TB', url: '#series-2' }
     ],
     mirrors: [
       { server: 'Vortex_russian', format: '4K / 1080p', size: '3.1 TB', url: '#vortex-ru-lib04' },
@@ -93,7 +87,6 @@ const VORTEX_LIBRARIES = [
   }
 ];
 
-// 3. Individual Downloadable Media (Movies, Series, Anime, Cartoons)
 const VORTEX_MEDIA = [
   {
     id: 'VTX-101',
@@ -106,12 +99,13 @@ const VORTEX_MEDIA = [
     sizeNumeric: 14.6,
     poster: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80',
     backdrop: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1500&q=80',
-    synopsis: 'Beneath the frozen North Sea, an isolated excavation rig decodes a transmission older than human civilization. Direct multi-server archive.',
+    synopsis: 'Beneath the frozen North Sea, an isolated excavation rig decodes a transmission older than human civilization.',
     checksum: 'e3b0c44298fc...a495991b',
+    streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
     mirrors: [
-      { server: 'Vortex_russian', format: 'MKV • 4K HDR10', size: '14.6 GB', url: '#dl-vtx101-ru' },
-      { server: 'Vortex_german',  format: 'MKV • 1080p',    size: '5.2 GB',  url: '#dl-vtx101-de' },
-      { server: 'Vortex_bl',      format: 'MP4 • 1080p',    size: '3.8 GB',  url: '#dl-vtx101-bl' }
+      { server: 'Vortex_russian', format: 'MKV • 4K HDR10', size: '14.6 GB', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4' },
+      { server: 'Vortex_german',  format: 'MKV • 1080p',    size: '5.2 GB',  url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4' },
+      { server: 'Vortex_bl',      format: 'MP4 • 1080p',    size: '3.8 GB',  url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4' }
     ]
   },
   {
@@ -127,11 +121,11 @@ const VORTEX_MEDIA = [
     backdrop: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1500&q=80',
     synopsis: 'In an empire shrouded by crimson ash, an archivist uncovers forbidden server scriptures powered by erased memories.',
     checksum: '4b227777d4dd...f02080a9',
+    streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
     files: [
-      { title: 'Episode 01 — The Silent Manuscript', size: '1.5 GB', url: '#ep01' },
-      { title: 'Episode 02 — Keeper of Embers', size: '1.6 GB', url: '#ep02' },
-      { title: 'Episode 03 — Beyond the Black Wall', size: '1.5 GB', url: '#ep03' },
-      { title: 'Full Season Batch Archive (.ZIP)', size: '18.4 GB', url: '#ep-batch' }
+      { title: 'Episode 01 — The Silent Manuscript', size: '1.5 GB', streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4', url: '#ep01' },
+      { title: 'Episode 02 — Keeper of Embers', size: '1.6 GB', streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', url: '#ep02' },
+      { title: 'Episode 03 — Beyond the Black Wall', size: '1.5 GB', streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4', url: '#ep03' }
     ],
     mirrors: [
       { server: 'Vortex_german', format: 'HEVC 10-bit Batch', size: '18.4 GB', url: '#dl-vtx102-de' },
@@ -149,12 +143,12 @@ const VORTEX_MEDIA = [
     sizeNumeric: 34.2,
     poster: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=700&q=80',
     backdrop: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1500&q=80',
-    synopsis: 'An acoustic forensics specialist restores burned magnetic tapes from a sealed sanatorium, only to hear events that have yet to occur.',
+    synopsis: 'An acoustic forensics specialist restores burned magnetic tapes from a sealed sanatorium, only to hear events yet to occur.',
     checksum: '7902699be42c...5f23879c',
+    streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
     files: [
-      { title: 'S01E01 — The Scorched Reel', size: '4.1 GB', url: '#s01e01' },
-      { title: 'S01E02 — Frequency of Dread', size: '4.3 GB', url: '#s01e02' },
-      { title: 'S01E03 — Dead Air Protocol', size: '4.2 GB', url: '#s01e03' }
+      { title: 'S01E01 — The Scorched Reel', size: '4.1 GB', streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', url: '#s01e01' },
+      { title: 'S01E02 — Frequency of Dread', size: '4.3 GB', streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4', url: '#s01e02' }
     ],
     mirrors: [
       { server: 'Vortex_russian', format: '4K WEB-DL Pack', size: '34.2 GB', url: '#dl-vtx103-ru' },
@@ -172,8 +166,9 @@ const VORTEX_MEDIA = [
     sizeNumeric: 4.8,
     poster: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=700&q=80',
     backdrop: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1500&q=80',
-    synopsis: 'A dark classical animation tale of a child who descends beneath the village belltower into a brass metropolis where sleep is harvested.',
+    synopsis: 'A dark classical animation tale of a child who descends beneath a village belltower into a brass metropolis where sleep is harvested.',
     checksum: '2c624232cdd2...217710a4',
+    streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
     mirrors: [
       { server: 'Vortex_bl',     format: 'BluRay MKV', size: '4.8 GB', url: '#dl-vtx104-bl' },
       { server: 'Vortex_german', format: 'MP4 1080p',  size: '2.1 GB', url: '#dl-vtx104-de' }
@@ -190,8 +185,9 @@ const VORTEX_MEDIA = [
     sizeNumeric: 7.4,
     poster: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80',
     backdrop: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1500&q=80',
-    synopsis: 'Seven travelers stranded in an alpine lodge realize at midnight that the road down the mountain no longer exists on any map.',
+    synopsis: 'Seven travelers stranded in an alpine lodge realize at midnight that the road down the mountain no longer exists.',
     checksum: '19581e27de7c...e90311d8',
+    streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
     mirrors: [
       { server: 'Vortex_russian', format: 'BluRay x264', size: '7.4 GB', url: '#dl-vtx105-ru' },
       { server: 'Vortex_bl',      format: '720p Archive', size: '1.9 GB', url: '#dl-vtx105-bl' }
@@ -210,6 +206,7 @@ const VORTEX_MEDIA = [
     backdrop: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1500&q=80',
     synopsis: 'Two wandering siblings carry fading paper lanterns across an endless mist forest seeking the gate back to dawn.',
     checksum: '6b86b273ff34...487012c0',
+    streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     mirrors: [
       { server: 'Vortex_german', format: '720p Complete', size: '9.6 GB', url: '#dl-vtx106-de' },
       { server: 'Vortex_bl',     format: '720p Complete', size: '9.6 GB', url: '#dl-vtx106-bl' }
@@ -217,98 +214,51 @@ const VORTEX_MEDIA = [
   }
 ];
 
-// 4. Server Space Rental Packages
 const VORTEX_PLANS = [
   {
-    id: 'PLAN-WANDERER',
     tier: 'TIER I // INITIATE',
     name: 'Wanderer Vault',
     space: '500 GB Dedicated Space',
     price: '$9',
     period: '/ month',
     recommended: false,
-    features: [
-      'Hosted on Vortex_bl or Vortex_german',
-      '5 Gbps Encrypted Direct Downloads',
-      'Zero Bandwidth Throttling',
-      'Private SFTP & WebDAV Access'
-    ]
+    features: ['Hosted on Vortex_bl or Vortex_german', '5 Gbps Encrypted Direct Pulls', 'Private SFTP & WebDAV Access']
   },
   {
-    id: 'PLAN-KEEPER',
     tier: 'TIER II // SANCTUARY',
     name: 'Keeper Monolith',
     space: '3 TB NVMe-Hybrid Space',
     price: '$24',
     period: '/ month',
     recommended: true,
-    features: [
-      'Choose Vortex_russian, German, or BL',
-      '10 Gbps Unmetered Tunnel',
-      'Instant Library Sync & Remote Pull',
-      'Dual-Mirror Snapshot Protection'
-    ]
+    features: ['Choose Vortex_russian, German, or BL', '10 Gbps Unmetered Tunnel', 'Dual-Mirror Snapshot Protection']
   },
   {
-    id: 'PLAN-ARCHIVIST',
     tier: 'TIER III // SOVEREIGN',
     name: 'Abyssal Cluster',
     space: '15 TB Isolated Partition',
     price: '$68',
     period: '/ month',
     recommended: false,
-    features: [
-      'Tri-Node Replication Across All 3 Servers',
-      '25 Gbps Priority Fiber Uplink',
-      'Dedicated Private Download Endpoints',
-      'Zero-Knowledge Hardware Encryption'
-    ]
+    features: ['Tri-Node Replication Across All 3 Servers', '25 Gbps Priority Fiber Uplink', 'Zero-Knowledge Hardware Encryption']
   }
 ];
 
-// 5. Fast Services
 const VORTEX_FAST_SERVICES = [
-  {
-    id: 'SRV-TUNNEL',
-    code: 'PROTOCOL 01',
-    title: 'Zero-Throttle Priority Tunnel',
-    description: 'Bind your IP to a direct encrypted route across Vortex_russian & Vortex_german for saturated line-speed pulls.',
-    eta: 'Instant (~12 sec)',
-    price: '$4 / pass'
-  },
-  {
-    id: 'SRV-MIRROR',
-    code: 'PROTOCOL 02',
-    title: 'Instant Cross-Server Mirroring',
-    description: 'Replicate any library or large archive between Vortex_russian, Vortex_german, and Vortex_bl within minutes.',
-    eta: 'ETA ~3 mins',
-    price: '$6 / sync'
-  },
-  {
-    id: 'SRV-BUNDLE',
-    code: 'PROTOCOL 03',
-    title: 'Custom Archive Packager',
-    description: 'Select movies, anime seasons, or series and let our node compile a single checksum-verified .TAR/.ZIP payload.',
-    eta: 'ETA ~5 mins',
-    price: '$3 / bundle'
-  },
-  {
-    id: 'SRV-COLD',
-    code: 'PROTOCOL 04',
-    title: 'Encrypted Cold Vault Snapshot',
-    description: 'Freeze your rented server partition into an air-gapped AES-256 recovery vault immune to accidental deletion.',
-    eta: 'Instant Lock',
-    price: '$8 / snapshot'
-  }
+  { code: 'PROTOCOL 01', title: 'Zero-Throttle Priority Tunnel', description: 'Bind your IP directly across Vortex_russian & Vortex_german for saturated line speeds.', eta: 'Instant (~12s)', price: '$4 / pass' },
+  { code: 'PROTOCOL 02', title: 'Cross-Server Mirror Sync', description: 'Replicate any library or film pack between Vortex_russian, Vortex_german, and Vortex_bl.', eta: 'ETA ~3 mins', price: '$6 / sync' },
+  { code: 'PROTOCOL 03', title: 'Custom Archive Packager', description: 'Bundle multiple seasons or movies into a single checksum-verified .TAR/.ZIP download.', eta: 'ETA ~5 mins', price: '$3 / bundle' },
+  { code: 'PROTOCOL 04', title: 'Encrypted Cold Snapshot', description: 'Freeze your rented server partition into an air-gapped AES-256 recovery vault.', eta: 'Instant Lock', price: '$8 / snapshot' }
 ];
 
 /* =========================================================================
-   APPLICATION STATE & DOM REFERENCES
+   STATE & INITIALIZATION
    ========================================================================= */
-const STORAGE_KEY = 'vortex_en_custom_media_v1';
+const STORAGE_KEY = 'vortex_sanctum_custom_v2';
 
 const state = {
   items: [],
+  customItems: [],
   category: 'all',
   quality: 'all',
   sort: 'default',
@@ -316,16 +266,17 @@ const state = {
   activeServer: VORTEX_SERVERS[0].id,
   roamMode: false,
   attunedBeacons: new Set(),
+  activeInlineItem: null,
+  activeEpisodeIdx: 0,
   pendingLease: null
 };
 
 const els = {
+  page: document.body.dataset.page || 'home',
   header: document.getElementById('vaultHeader'),
   serverNodes: document.getElementById('serverNodes'),
   archiveCounter: document.getElementById('archiveCounter'),
   activeServerDisplay: document.getElementById('activeServerDisplay'),
-  librariesGrid: document.getElementById('librariesGrid'),
-  libraryCountLabel: document.getElementById('libraryCountLabel'),
   vaultGrid: document.getElementById('vaultGrid'),
   emptyState: document.getElementById('emptyState'),
   currentCategoryTitle: document.getElementById('currentCategoryTitle'),
@@ -335,21 +286,29 @@ const els = {
   sortFilter: document.getElementById('sortFilter'),
   clearFiltersBtn: document.getElementById('clearFiltersBtn'),
 
-  // Plans & Rental
-  plansGrid: document.getElementById('plansGrid'),
-  rentalServerSelect: document.getElementById('rentalServerSelect'),
-  rentalDurationSelect: document.getElementById('rentalDurationSelect'),
-  rentalTierSelect: document.getElementById('rentalTierSelect'),
-  storageSlider: document.getElementById('storageSlider'),
-  storageValueDisplay: document.getElementById('storageValueDisplay'),
-  customPriceDisplay: document.getElementById('customPriceDisplay'),
-  customSpecsSummary: document.getElementById('customSpecsSummary'),
-  reserveCustomBtn: document.getElementById('reserveCustomBtn'),
+  // Inline Screening & File Sanctuary
+  inlineSanctuary: document.getElementById('inlineSanctuary'),
+  closeInlineBtn: document.getElementById('closeInlineBtn'),
+  inlineCode: document.getElementById('inlineCode'),
+  inlineType: document.getElementById('inlineType'),
+  inlineYear: document.getElementById('inlineYear'),
+  inlineQuality: document.getElementById('inlineQuality'),
+  inlineSize: document.getElementById('inlineSize'),
+  inlinePlayerCurtain: document.getElementById('inlinePlayerCurtain'),
+  inlinePosterBackdrop: document.getElementById('inlinePosterBackdrop'),
+  inlinePlayBtn: document.getElementById('inlinePlayBtn'),
+  inlineVideoMount: document.getElementById('inlineVideoMount'),
+  inlineTitle: document.getElementById('inlineTitle'),
+  inlineSubtitle: document.getElementById('inlineSubtitle'),
+  inlineDesc: document.getElementById('inlineDesc'),
+  inlineChecksum: document.getElementById('inlineChecksum'),
+  inlineActiveGate: document.getElementById('inlineActiveGate'),
+  inlineEpisodesBlock: document.getElementById('inlineEpisodesBlock'),
+  inlineEpisodesCount: document.getElementById('inlineEpisodesCount'),
+  inlineEpisodesList: document.getElementById('inlineEpisodesList'),
+  inlineMirrorsList: document.getElementById('inlineMirrorsList'),
 
-  // Fast Services
-  servicesGrid: document.getElementById('servicesGrid'),
-
-  // World Explorer
+  // World Canvas
   worldCanvas: document.getElementById('worldCanvas'),
   worldHeroContent: document.getElementById('worldHeroContent'),
   toggleRoamBtn: document.getElementById('toggleRoamBtn'),
@@ -364,58 +323,73 @@ const els = {
   beaconPromptDesc: document.getElementById('beaconPromptDesc'),
   beaconActionBtn: document.getElementById('beaconActionBtn'),
 
-  // Download Modal
-  downloadModal: document.getElementById('downloadModal'),
-  closeDownloadModal: document.getElementById('closeDownloadModal'),
-  modalBannerImg: document.getElementById('modalBannerImg'),
-  modalCode: document.getElementById('modalCode'),
-  modalType: document.getElementById('modalType'),
-  modalQuality: document.getElementById('modalQuality'),
-  modalYear: document.getElementById('modalYear'),
-  modalSize: document.getElementById('modalSize'),
-  modalTitle: document.getElementById('modalTitle'),
-  modalSubtitle: document.getElementById('modalSubtitle'),
-  modalDesc: document.getElementById('modalDesc'),
-  modalChecksum: document.getElementById('modalChecksum'),
-  modalActiveServer: document.getElementById('modalActiveServer'),
-  packFilesSection: document.getElementById('packFilesSection'),
-  packFilesCount: document.getElementById('packFilesCount'),
-  packFilesList: document.getElementById('packFilesList'),
-  mirrorsGrid: document.getElementById('mirrorsGrid'),
+  // Libraries Page
+  libraryLedger: document.getElementById('libraryLedger'),
+  libraryCountLabel: document.getElementById('libraryCountLabel'),
 
-  // Upload Modal
-  uploadModal: document.getElementById('uploadModal'),
-  openUploadModalBtn: document.getElementById('openUploadModalBtn'),
-  closeUploadModal: document.getElementById('closeUploadModal'),
-  uploadForm: document.getElementById('uploadForm'),
-  upServer: document.getElementById('upServer'),
-  copyCodeBtn: document.getElementById('copyCodeBtn'),
+  // Servers Page
+  monolithsGrid: document.getElementById('monolithsGrid'),
+  plansGrid: document.getElementById('plansGrid'),
+  rentalServerSelect: document.getElementById('rentalServerSelect'),
+  rentalDurationSelect: document.getElementById('rentalDurationSelect'),
+  rentalTierSelect: document.getElementById('rentalTierSelect'),
+  storageSlider: document.getElementById('storageSlider'),
+  storageValueDisplay: document.getElementById('storageValueDisplay'),
+  customPriceDisplay: document.getElementById('customPriceDisplay'),
+  customSpecsSummary: document.getElementById('customSpecsSummary'),
+  reserveCustomBtn: document.getElementById('reserveCustomBtn'),
+  inlineContract: document.getElementById('inlineContract'),
+  inlineContractBody: document.getElementById('inlineContractBody'),
+  closeInlineContract: document.getElementById('closeInlineContract'),
+  confirmInlineContractBtn: document.getElementById('confirmInlineContractBtn'),
+  servicesGrid: document.getElementById('servicesGrid'),
 
-  // Lease Modal
-  leaseModal: document.getElementById('leaseModal'),
-  closeLeaseModal: document.getElementById('closeLeaseModal'),
-  leaseModalTitle: document.getElementById('leaseModalTitle'),
-  leaseModalDesc: document.getElementById('leaseModalDesc'),
-  leaseSummaryBox: document.getElementById('leaseSummaryBox'),
-  confirmLeaseBtn: document.getElementById('confirmLeaseBtn'),
+  // Forge Page (upload.html)
+  forgeForm: document.getElementById('forgeForm'),
+  forgeDropZone: document.getElementById('forgeDropZone'),
+  forgeFileInput: document.getElementById('forgeFileInput'),
+  browseFileBtn: document.getElementById('browseFileBtn'),
+  fgServer: document.getElementById('fgServer'),
+  fgCopyJsonBtn: document.getElementById('fgCopyJsonBtn'),
+  customDeployedList: document.getElementById('customDeployedList'),
+  clearCustomBtn: document.getElementById('clearCustomBtn'),
 
   vaultToast: document.getElementById('vaultToast')
 };
 
-/* =========================================================================
-   INITIALIZATION
-   ========================================================================= */
 function initVortex() {
   loadItems();
-  renderServerNodes();
-  populateServerSelects();
-  renderLibraries();
-  renderMediaGrid();
-  renderPlans();
-  updateCustomRentalCalculator();
-  renderFastServices();
-  bindEvents();
-  initOpenWorldCanvas();
+
+  if (els.serverNodes) renderServerNodes();
+
+  if (els.page === 'home') {
+    initOpenWorldCanvas();
+    renderMediaGrid();
+    bindHomeEvents();
+  }
+
+  if (els.page === 'libraries') {
+    renderLibraryLedger();
+  }
+
+  if (els.page === 'servers') {
+    renderMonoliths();
+    renderPlans();
+    populateServerSelect(els.rentalServerSelect);
+    updateCustomRentalCalculator();
+    renderFastServices();
+    bindServersEvents();
+  }
+
+  if (els.page === 'upload') {
+    populateServerSelect(els.fgServer);
+    renderCustomDeployedList();
+    bindForgeEvents();
+  }
+
+  window.addEventListener('scroll', () => {
+    if (els.header) els.header.classList.toggle('scrolled', window.scrollY > 30);
+  });
 }
 
 function loadItems() {
@@ -424,11 +398,12 @@ function loadItems() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) custom = JSON.parse(raw);
   } catch (_) {}
+  state.customItems = custom;
   state.items = [...custom, ...VORTEX_MEDIA];
 }
 
 /* =========================================================================
-   SERVER NODES TELEMETRY
+   SHARED TELEMETRY BAR
    ========================================================================= */
 function renderServerNodes() {
   els.serverNodes.innerHTML = '';
@@ -442,96 +417,59 @@ function renderServerNodes() {
     btn.addEventListener('click', () => {
       state.activeServer = srv.id;
       renderServerNodes();
-      els.activeServerDisplay.textContent = `Active Mirror Gate: ${srv.id}`;
-      showToast(`Switched preferred download gate to ${srv.id}`);
+      if (els.activeServerDisplay) els.activeServerDisplay.textContent = `Routed via ${srv.id}`;
+      if (els.inlineActiveGate) els.inlineActiveGate.textContent = srv.id;
+      showToast(`Active mirror gate switched to ${srv.id}`);
     });
     els.serverNodes.appendChild(btn);
   });
 }
 
-function populateServerSelects() {
-  [els.rentalServerSelect, els.upServer].forEach(select => {
-    if (!select) return;
-    select.innerHTML = '';
-    VORTEX_SERVERS.forEach(srv => {
-      const opt = document.createElement('option');
-      opt.value = srv.id;
-      opt.textContent = `${srv.id} (${srv.region} • ${srv.ping})`;
-      select.appendChild(opt);
-    });
+function populateServerSelect(selectEl) {
+  if (!selectEl) return;
+  selectEl.innerHTML = '';
+  VORTEX_SERVERS.forEach(srv => {
+    const opt = document.createElement('option');
+    opt.value = srv.id;
+    opt.textContent = `${srv.id} (${srv.region} • ${srv.ping})`;
+    selectEl.appendChild(opt);
   });
 }
 
 /* =========================================================================
-   DOWNLOADABLE MASTER LIBRARIES
-   ========================================================================= */
-function renderLibraries() {
-  els.librariesGrid.innerHTML = '';
-  els.libraryCountLabel.textContent = `${VORTEX_LIBRARIES.length} Master Libraries Online`;
-
-  VORTEX_LIBRARIES.forEach(lib => {
-    const card = document.createElement('article');
-    card.className = 'library-card';
-    card.innerHTML = `
-      <div>
-        <div class="lib-top">
-          <span class="lib-code">${escapeHtml(lib.code)}</span>
-          <span class="lib-size-badge">${escapeHtml(lib.size)}</span>
-        </div>
-        <h3 class="lib-title">${escapeHtml(lib.title)}</h3>
-        <p class="lib-desc">${escapeHtml(lib.description)}</p>
-      </div>
-      <div class="lib-footer">
-        <span>${escapeHtml(lib.filesCount)} • ${lib.mirrors.length} Mirrors</span>
-        <span class="lib-action">Open Download Manifest →</span>
-      </div>
-    `;
-    card.addEventListener('click', () => openDownloadModal({
-      ...lib,
-      category: 'Library Pack',
-      year: 'ARCHIVE'
-    }));
-    els.librariesGrid.appendChild(card);
-  });
-}
-
-/* =========================================================================
-   MEDIA ARCHIVE GRID (Download Only)
+   HOME PAGE: MEDIA ARCHIVE + IN-PAGE VIDEO & FILE VAULT
    ========================================================================= */
 const CATEGORY_TITLES = {
-  all: 'All Downloadable Media',
-  movie: 'Movies Archive',
-  series: 'Series Archive',
+  all: 'The Complete Archive',
+  movie: 'Cinema Vault',
+  series: 'Episodic Series',
   anime: 'Anime Sanctuary',
-  cartoon: 'Cartoons & Classical Animation'
+  cartoon: 'Classical Animation & Cartoons'
 };
 
 function getFilteredMedia() {
   const q = state.search.trim().toLowerCase();
-  const filtered = state.items.filter(item => {
+  const list = state.items.filter(item => {
     const matchCat = state.category === 'all' || item.category === state.category;
     const matchQual = state.quality === 'all' || item.quality === state.quality;
-    const matchSearch =
+    const matchQ =
       !q ||
       item.title.toLowerCase().includes(q) ||
       (item.subtitle && item.subtitle.toLowerCase().includes(q)) ||
       item.id.toLowerCase().includes(q);
-    return matchCat && matchQual && matchSearch;
+    return matchCat && matchQual && matchQ;
   });
 
-  if (state.sort === 'year-desc') {
-    filtered.sort((a, b) => (b.year || 0) - (a.year || 0));
-  } else if (state.sort === 'size-desc') {
-    filtered.sort((a, b) => (b.sizeNumeric || 0) - (a.sizeNumeric || 0));
-  }
-  return filtered;
+  if (state.sort === 'year-desc') list.sort((a, b) => (b.year || 0) - (a.year || 0));
+  if (state.sort === 'size-desc') list.sort((a, b) => (b.sizeNumeric || 0) - (a.sizeNumeric || 0));
+  return list;
 }
 
 function renderMediaGrid() {
   const items = getFilteredMedia();
   els.vaultGrid.innerHTML = '';
   els.currentCategoryTitle.textContent = CATEGORY_TITLES[state.category] || 'Archive';
-  els.archiveCounter.textContent = `${items.length + VORTEX_LIBRARIES.length} Payloads Indexed`;
+  if (els.archiveCounter) els.archiveCounter.textContent = `${items.length} Archives Indexed`;
 
   if (items.length === 0) {
     els.emptyState.classList.remove('hidden');
@@ -541,9 +479,9 @@ function renderMediaGrid() {
 
   const fallbackSvg = encodeURIComponent(`
     <svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
-      <rect width="400" height="600" fill="#111115"/>
-      <circle cx="200" cy="270" r="68" fill="none" stroke="#8e1922" stroke-width="2"/>
-      <text x="200" y="278" fill="#b89554" font-family="serif" font-size="22" text-anchor="middle">VORTEX</text>
+      <rect width="400" height="600" fill="#101014"/>
+      <circle cx="200" cy="270" r="64" fill="none" stroke="#881821" stroke-width="1.5"/>
+      <text x="200" y="278" fill="#bb9756" font-family="serif" font-size="22" text-anchor="middle">VORTEX</text>
     </svg>
   `);
 
@@ -562,10 +500,10 @@ function renderMediaGrid() {
         <img src="${item.poster || ''}" alt="${escapeHtml(item.title)}" loading="lazy"
              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,${fallbackSvg}'" />
         <div class="poster-hover-overlay">
-          <span class="hover-code">${escapeHtml(item.id)} • DIRECT DOWNLOAD</span>
+          <span class="hover-code">${escapeHtml(item.id)}</span>
           <div class="hover-action-row">
-            <span>Pull Mirrors</span>
-            <span>⬇</span>
+            <span>Watch &amp; Pull Files</span>
+            <span>✦</span>
           </div>
         </div>
       </div>
@@ -578,11 +516,11 @@ function renderMediaGrid() {
       </div>
     `;
 
-    card.addEventListener('click', () => openDownloadModal(item));
+    card.addEventListener('click', () => openInlineSanctuary(item));
     card.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openDownloadModal(item);
+        openInlineSanctuary(item);
       }
     });
     frag.appendChild(card);
@@ -591,690 +529,139 @@ function renderMediaGrid() {
   els.vaultGrid.appendChild(frag);
 }
 
-/* =========================================================================
-   DOWNLOAD MANIFEST MODAL
-   ========================================================================= */
-function openDownloadModal(item) {
-  els.modalBannerImg.src = item.backdrop || item.banner || item.poster || '';
-  els.modalCode.textContent = item.id || item.code || 'VTX-ARCHIVE';
-  els.modalType.textContent = item.category || 'Archive';
-  els.modalQuality.textContent = item.quality || 'MULTI-FORMAT';
-  els.modalYear.textContent = item.year || '2025';
-  els.modalSize.textContent = item.size || 'Variable';
-  els.modalTitle.textContent = item.title;
-  els.modalSubtitle.textContent = item.subtitle || 'ENCRYPTED PAYLOAD MANIFEST';
-  els.modalDesc.textContent = item.synopsis || item.description || '';
-  els.modalChecksum.textContent = item.checksum || 'a4f901c8b3...9921e04b';
-  els.modalActiveServer.textContent = `Preferred Gate: ${state.activeServer}`;
+function openInlineSanctuary(item) {
+  state.activeInlineItem = item;
+  state.activeEpisodeIdx = 0;
 
-  // Individual files / episodes
+  resetInlineVideo();
+
+  els.inlineCode.textContent = item.id;
+  els.inlineType.textContent = item.category;
+  els.inlineYear.textContent = item.year;
+  els.inlineQuality.textContent = item.quality;
+  els.inlineSize.textContent = item.size;
+  els.inlinePosterBackdrop.src = item.backdrop || item.poster || '';
+  els.inlineTitle.textContent = item.title;
+  els.inlineSubtitle.textContent = item.subtitle || 'ARCHIVAL EDITION';
+  els.inlineDesc.textContent = item.synopsis || '';
+  els.inlineChecksum.textContent = `SHA256: ${item.checksum || 'a4f9...e04b'}`;
+  els.inlineActiveGate.textContent = state.activeServer;
+
+  // Render Episodes / Files inside the same page
   if (item.files && item.files.length > 0) {
-    els.packFilesSection.classList.remove('hidden');
-    els.packFilesCount.textContent = `${item.files.length} Files`;
-    els.packFilesList.innerHTML = '';
-
-    item.files.forEach(file => {
-      const a = document.createElement('a');
-      a.className = 'pack-file-row';
-      a.href = file.url || '#';
-      a.setAttribute('download', '');
-      a.innerHTML = `
-        <div>
-          <strong>${escapeHtml(file.title)}</strong>
-          <span>${escapeHtml(file.size || '')}</span>
-        </div>
-        <span class="pack-dl-icon">⬇</span>
-      `;
-      a.addEventListener('click', e => {
-        if (file.url.startsWith('#')) e.preventDefault();
-        showToast(`Initiating download: ${file.title} via ${state.activeServer}`);
-      });
-      els.packFilesList.appendChild(a);
-    });
+    els.inlineEpisodesBlock.classList.remove('hidden');
+    els.inlineEpisodesCount.textContent = `${item.files.length} Files`;
+    renderInlineEpisodes(item);
   } else {
-    els.packFilesSection.classList.add('hidden');
+    els.inlineEpisodesBlock.classList.add('hidden');
   }
 
-  // Server Mirrors
-  els.mirrorsGrid.innerHTML = '';
+  // Render Server Download Mirrors inside the same page
+  els.inlineMirrorsList.innerHTML = '';
   const mirrors = item.mirrors && item.mirrors.length
     ? item.mirrors
-    : VORTEX_SERVERS.map(s => ({
-        server: s.id,
-        format: item.quality || 'MKV',
-        size: item.size || '—',
-        url: '#direct-download'
-      }));
+    : [{ server: state.activeServer, format: item.quality, size: item.size, url: item.streamUrl || '#' }];
 
-  mirrors.forEach(mirror => {
+  mirrors.forEach(m => {
     const a = document.createElement('a');
     a.className = 'mirror-card';
-    a.href = mirror.url || '#';
+    a.href = m.url || '#';
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.setAttribute('download', '');
     a.innerHTML = `
       <div class="mirror-info">
-        <strong>${escapeHtml(mirror.server)}</strong>
-        <span>${escapeHtml(mirror.format)} • ${escapeHtml(mirror.size)}</span>
+        <strong>${escapeHtml(m.server)}</strong>
+        <span>${escapeHtml(m.format)} • ${escapeHtml(m.size)}</span>
       </div>
       <span class="mirror-dl-tag">Download ⬇</span>
     `;
     a.addEventListener('click', e => {
-      if (mirror.url.startsWith('#')) e.preventDefault();
-      showToast(`Pulling payload from ${mirror.server}...`);
+      if ((m.url || '').startsWith('#')) e.preventDefault();
+      showToast(`Extracting file from ${m.server}...`);
     });
-    els.mirrorsGrid.appendChild(a);
+    els.inlineMirrorsList.appendChild(a);
   });
 
-  els.downloadModal.classList.add('open');
-  els.downloadModal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  els.inlineSanctuary.classList.remove('hidden');
+  els.inlineSanctuary.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function closeDownloadModal() {
-  els.downloadModal.classList.remove('open');
-  els.downloadModal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-}
-
-/* =========================================================================
-   SERVER SPACE RENTAL & PACKAGES
-   ========================================================================= */
-function renderPlans() {
-  els.plansGrid.innerHTML = '';
-  VORTEX_PLANS.forEach(plan => {
-    const card = document.createElement('article');
-    card.className = `plan-card ${plan.recommended ? 'recommended' : ''}`;
-    card.innerHTML = `
-      <div>
-        <span class="plan-tier">${escapeHtml(plan.tier)}</span>
-        <h3 class="plan-name">${escapeHtml(plan.name)}</h3>
-        <p class="plan-space">${escapeHtml(plan.space)}</p>
-        <div class="plan-price">${escapeHtml(plan.price)} <span>${escapeHtml(plan.period)}</span></div>
-        <ul class="plan-features">
-          ${plan.features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
-        </ul>
-      </div>
-      <button class="btn-primary-crimson btn-sm">Lease ${escapeHtml(plan.name)}</button>
+function renderInlineEpisodes(item) {
+  els.inlineEpisodesList.innerHTML = '';
+  item.files.forEach((ep, idx) => {
+    const row = document.createElement('div');
+    row.className = `inline-ep-row ${idx === state.activeEpisodeIdx ? 'active' : ''}`;
+    row.innerHTML = `
+      <button type="button" class="ep-play-btn">
+        ${escapeHtml(ep.title)}
+        <span>${escapeHtml(ep.size || '')} • Click to Watch In-Page</span>
+      </button>
+      <a href="${ep.url || '#'}" class="ep-dl-link" download>⬇ Pull</a>
     `;
 
-    card.querySelector('button').addEventListener('click', () => {
-      openLeaseModal({
-        title: `${plan.name} Allocation`,
-        server: state.activeServer,
-        space: plan.space,
-        duration: 'Monthly Recurring',
-        security: 'Sanctum Standard AES-256',
-        total: `${plan.price} ${plan.period}`
-      });
+    row.querySelector('.ep-play-btn').addEventListener('click', () => {
+      state.activeEpisodeIdx = idx;
+      renderInlineEpisodes(item);
+      playInlineStream();
     });
 
-    els.plansGrid.appendChild(card);
-  });
-}
-
-function updateCustomRentalCalculator() {
-  const tb = Number(els.storageSlider.value);
-  const server = els.rentalServerSelect.value || state.activeServer;
-  const durationOpt = els.rentalDurationSelect.selectedOptions[0];
-  const months = Number(durationOpt.value);
-  const discount = Number(durationOpt.dataset.discount || 1);
-  const tierMult = Number(els.rentalTierSelect.value);
-
-  const baseMonthly = 6 + tb * 4.5 * tierMult;
-  const discountedMonthly = baseMonthly * discount;
-  const totalCost = discountedMonthly * months;
-
-  els.storageValueDisplay.textContent = `${tb} TB`;
-  els.customPriceDisplay.textContent = `$${discountedMonthly.toFixed(2)} / mo`;
-  els.customSpecsSummary.textContent =
-    `Node: ${server} • ${tb} TB Dedicated • ${months} Month(s) • Total Due: $${totalCost.toFixed(2)}`;
-
-  state.pendingLease = {
-    title: 'Custom Partition Lease',
-    server,
-    space: `${tb} TB Isolated Partition`,
-    duration: `${months} Month(s)`,
-    security: els.rentalTierSelect.selectedOptions[0].textContent,
-    total: `$${totalCost.toFixed(2)} ($${discountedMonthly.toFixed(2)}/mo)`
-  };
-}
-
-function openLeaseModal(summary) {
-  els.leaseModalTitle.textContent = summary.title;
-  els.leaseModalDesc.textContent = 'Review your server space specifications before generating your allocation token.';
-  els.leaseSummaryBox.innerHTML = `
-    <div class="lease-row"><span>Host Server</span><strong>${escapeHtml(summary.server)}</strong></div>
-    <div class="lease-row"><span>Allocated Space</span><strong>${escapeHtml(summary.space)}</strong></div>
-    <div class="lease-row"><span>Lease Term</span><strong>${escapeHtml(summary.duration)}</strong></div>
-    <div class="lease-row"><span>Protection Tier</span><strong>${escapeHtml(summary.security)}</strong></div>
-    <div class="lease-row"><span>Estimated Total</span><strong>${escapeHtml(summary.total)}</strong></div>
-  `;
-  els.leaseModal.classList.add('open');
-  els.leaseModal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeLeaseModal() {
-  els.leaseModal.classList.remove('open');
-  els.leaseModal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-}
-
-/* =========================================================================
-   FAST SERVICES
-   ========================================================================= */
-function renderFastServices() {
-  els.servicesGrid.innerHTML = '';
-  VORTEX_FAST_SERVICES.forEach(srv => {
-    const card = document.createElement('article');
-    card.className = 'service-card';
-    card.innerHTML = `
-      <div>
-        <div class="service-meta">
-          <span>${escapeHtml(srv.code)}</span>
-          <span>${escapeHtml(srv.price)}</span>
-        </div>
-        <h3>${escapeHtml(srv.title)}</h3>
-        <p>${escapeHtml(srv.description)}</p>
-      </div>
-      <div class="service-bottom">
-        <span class="service-eta">● ${escapeHtml(srv.eta)}</span>
-        <button class="btn-secondary-brass">Dispatch</button>
-      </div>
-    `;
-
-    card.querySelector('button').addEventListener('click', () => {
-      openLeaseModal({
-        title: `Express Service // ${srv.title}`,
-        server: state.activeServer,
-        space: 'On-Demand Protocol',
-        duration: srv.eta,
-        security: 'Priority Encrypted Tunnel',
-        total: srv.price
-      });
+    row.querySelector('.ep-dl-link').addEventListener('click', e => {
+      if ((ep.url || '').startsWith('#')) e.preventDefault();
+      showToast(`Downloading ${ep.title} via ${state.activeServer}...`);
     });
 
-    els.servicesGrid.appendChild(card);
+    els.inlineEpisodesList.appendChild(row);
   });
 }
 
-/* =========================================================================
-   DEPLOY NEW FILE MODAL
-   ========================================================================= */
-function openUploadModal() {
-  els.uploadModal.classList.add('open');
-  els.uploadModal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+function resetInlineVideo() {
+  els.inlineVideoMount.innerHTML = '';
+  els.inlineVideoMount.classList.add('hidden');
+  els.inlinePlayerCurtain.classList.remove('hidden');
 }
 
-function closeUploadModal() {
-  els.uploadModal.classList.remove('open');
-  els.uploadModal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-}
+function playInlineStream() {
+  const item = state.activeInlineItem;
+  if (!item) return;
 
-function buildPayloadFromForm() {
-  const title = document.getElementById('upTitle').value.trim();
-  const subtitle = document.getElementById('upSub').value.trim();
-  const category = document.getElementById('upCategory').value;
-  const year = Number(document.getElementById('upYear').value) || 2026;
-  const quality = document.getElementById('upQuality').value;
-  const poster = document.getElementById('upPoster').value.trim();
-  const size = document.getElementById('upSize').value.trim() || '3.2 GB';
-  const server = els.upServer.value || state.activeServer;
-  const url = document.getElementById('upDownload').value.trim();
-  const synopsis = document.getElementById('upDesc').value.trim() || 'Indexed payload hosted in the VORTEX archive.';
+  const epUrl = item.files && item.files[state.activeEpisodeIdx]?.streamUrl;
+  const url = epUrl || item.streamUrl;
 
-  const codeNum = String(state.items.length + 101);
-  return {
-    id: `VTX-${codeNum}`,
-    category,
-    title: title || 'Untitled Archive',
-    subtitle: subtitle ? subtitle.toUpperCase() : `${quality} ARCHIVE`,
-    year,
-    quality,
-    size,
-    sizeNumeric: parseFloat(size) || 2.0,
-    poster: poster || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80',
-    backdrop: poster || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1500&q=80',
-    synopsis,
-    checksum: 'f91c20b4e7d2...1108a3bc',
-    mirrors: [
-      { server, format: `${quality} Direct`, size, url }
-    ]
-  };
-}
-
-/* =========================================================================
-   OPEN-WORLD SKY-INSPIRED CANVAS (Lost Realms Explorer)
-   ========================================================================= */
-function initOpenWorldCanvas() {
-  const canvas = els.worldCanvas;
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-
-  let width = 0;
-  let height = 0;
-  const worldWidth = 2400;
-  const worldHeight = 1200;
-
-  // Player Spirit Wisp
-  const wisp = {
-    x: 900,
-    y: 540,
-    vx: 0,
-    vy: 0,
-    targetX: null,
-    targetY: null,
-    trail: []
-  };
-
-  const keys = {};
-  let cameraX = 400;
-  let cameraY = 220;
-  let activeBeacon = null;
-
-  // Ambient drifting stars / embers
-  const motes = Array.from({ length: 130 }, () => ({
-    x: Math.random() * worldWidth,
-    y: Math.random() * worldHeight,
-    r: Math.random() * 2 + 0.5,
-    speedY: -(Math.random() * 0.25 + 0.05),
-    phase: Math.random() * Math.PI * 2,
-    isCrimson: Math.random() > 0.78
-  }));
-
-  // World Sanctuaries / Monoliths across the open horizon
-  const beacons = [
-    {
-      id: 'b-ru',
-      x: 480,
-      y: 420,
-      type: 'SERVER MONOLITH',
-      title: 'Vortex_russian',
-      desc: 'Northern Citadel high-capacity node. Approach to set as active mirror.',
-      actionLabel: 'Activate Vortex_russian [E]',
-      onTrigger: () => {
-        state.activeServer = 'Vortex_russian';
-        renderServerNodes();
-        els.activeServerDisplay.textContent = 'Active Mirror Gate: Vortex_russian';
-        showToast('Attuned to Northern Monolith: Vortex_russian');
-      }
-    },
-    {
-      id: 'b-de',
-      x: 1120,
-      y: 340,
-      type: 'SERVER MONOLITH',
-      title: 'Vortex_german',
-      desc: 'Central Obsidian Vault. Balanced latency & dual-mirror integrity.',
-      actionLabel: 'Activate Vortex_german [E]',
-      onTrigger: () => {
-        state.activeServer = 'Vortex_german';
-        renderServerNodes();
-        els.activeServerDisplay.textContent = 'Active Mirror Gate: Vortex_german';
-        showToast('Attuned to Central Monolith: Vortex_german');
-      }
-    },
-    {
-      id: 'b-bl',
-      x: 1760,
-      y: 430,
-      type: 'SERVER MONOLITH',
-      title: 'Vortex_bl',
-      desc: 'Abyssal Edge Mirror. Vast cold-storage chambers for full libraries.',
-      actionLabel: 'Activate Vortex_bl [E]',
-      onTrigger: () => {
-        state.activeServer = 'Vortex_bl';
-        renderServerNodes();
-        els.activeServerDisplay.textContent = 'Active Mirror Gate: Vortex_bl';
-        showToast('Attuned to Abyssal Monolith: Vortex_bl');
-      }
-    },
-    {
-      id: 'b-lib',
-      x: 760,
-      y: 660,
-      type: 'ARCHIVE SANCTUARY',
-      title: 'The Master Libraries',
-      desc: 'Multi-terabyte collections of noir cinema, anime, series, and cartoons.',
-      actionLabel: 'Descend to Libraries [E]',
-      onTrigger: () => document.getElementById('librariesSection').scrollIntoView({ behavior: 'smooth' })
-    },
-    {
-      id: 'b-rent',
-      x: 1460,
-      y: 650,
-      type: 'STORAGE TEMPLE',
-      title: 'Server Space Leasing',
-      desc: 'Claim an isolated encrypted partition on any VORTEX server.',
-      actionLabel: 'Open Storage Configurator [E]',
-      onTrigger: () => document.getElementById('rentalSection').scrollIntoView({ behavior: 'smooth' })
-    },
-    {
-      id: 'b-relic',
-      x: 2080,
-      y: 280,
-      type: 'LOST WINGED RELIC',
-      title: 'Cipher of the Deep Gate',
-      desc: 'A hidden celestial relic drifting at the edge of the abyss.',
-      actionLabel: 'Claim Lost Relic [E]',
-      onTrigger: () => {
-        showToast('Lost Relic Claimed! Secret Code: VORTEX-ABYSS-20% (Use on custom partitions)');
-      }
-    }
-  ];
-
-  function resize() {
-    const rect = canvas.parentElement.getBoundingClientRect();
-    width = canvas.width = rect.width;
-    height = canvas.height = rect.height;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  // Input listeners
-  window.addEventListener('keydown', e => {
-    keys[e.key.toLowerCase()] = true;
-    if (e.key.toLowerCase() === 'e' && activeBeacon && state.roamMode) {
-      activeBeacon.onTrigger();
-    }
-  });
-  window.addEventListener('keyup', e => {
-    keys[e.key.toLowerCase()] = false;
-  });
-
-  canvas.addEventListener('click', e => {
-    const rect = canvas.getBoundingClientRect();
-    const clickWorldX = e.clientX - rect.left + cameraX;
-    const clickWorldY = e.clientY - rect.top + cameraY;
-
-    // Check if user clicked directly on a beacon
-    const clickedBeacon = beacons.find(b => Math.hypot(b.x - clickWorldX, b.y - clickWorldY) < 48);
-    if (clickedBeacon) {
-      wisp.targetX = clickedBeacon.x;
-      wisp.targetY = clickedBeacon.y;
-      if (!state.roamMode) toggleRoam(true);
-      return;
-    }
-
-    wisp.targetX = clickWorldX;
-    wisp.targetY = clickWorldY;
-    if (!state.roamMode) toggleRoam(true);
-  });
-
-  els.beaconActionBtn.addEventListener('click', () => {
-    if (activeBeacon) activeBeacon.onTrigger();
-  });
-
-  function updatePhysics(time) {
-    const speed = 4.6;
-    let dx = 0;
-    let dy = 0;
-
-    if (state.roamMode) {
-      if (keys['w'] || keys['arrowup']) dy -= 1;
-      if (keys['s'] || keys['arrowdown']) dy += 1;
-      if (keys['a'] || keys['arrowleft']) dx -= 1;
-      if (keys['d'] || keys['arrowright']) dx += 1;
-
-      if (dx !== 0 || dy !== 0) {
-        wisp.targetX = null;
-        wisp.targetY = null;
-        const len = Math.hypot(dx, dy);
-        wisp.vx += (dx / len) * 0.7;
-        wisp.vy += (dy / len) * 0.7;
-      } else if (wisp.targetX !== null) {
-        const tx = wisp.targetX - wisp.x;
-        const ty = wisp.targetY - wisp.y;
-        const dist = Math.hypot(tx, ty);
-        if (dist > 8) {
-          wisp.vx += (tx / dist) * 0.55;
-          wisp.vy += (ty / dist) * 0.55;
-        } else {
-          wisp.targetX = null;
-          wisp.targetY = null;
-        }
-      }
-    } else {
-      // Gentle idle orbit when not actively roaming
-      wisp.x = 940 + Math.cos(time * 0.0005) * 160;
-      wisp.y = 480 + Math.sin(time * 0.0007) * 70;
-    }
-
-    wisp.vx *= 0.88;
-    wisp.vy *= 0.88;
-    const vel = Math.hypot(wisp.vx, wisp.vy);
-    if (vel > speed) {
-      wisp.vx = (wisp.vx / vel) * speed;
-      wisp.vy = (wisp.vy / vel) * speed;
-    }
-
-    if (state.roamMode) {
-      wisp.x = Math.max(80, Math.min(worldWidth - 80, wisp.x + wisp.vx));
-      wisp.y = Math.max(100, Math.min(worldHeight - 100, wisp.y + wisp.vy));
-    }
-
-    // Trail
-    wisp.trail.push({ x: wisp.x, y: wisp.y });
-    if (wisp.trail.length > 26) wisp.trail.shift();
-
-    // Smooth camera follow
-    const targetCamX = Math.max(0, Math.min(worldWidth - width, wisp.x - width * 0.55));
-    const targetCamY = Math.max(0, Math.min(worldHeight - height, wisp.y - height * 0.5));
-    cameraX += (targetCamX - cameraX) * 0.06;
-    cameraY += (targetCamY - cameraY) * 0.06;
-
-    // Update HUD coordinates
-    els.coordReadout.textContent = `POS ${String(Math.round(wisp.x)).padStart(4, '0')} : ${String(Math.round(wisp.y)).padStart(4, '0')} • ALT ${Math.round(1800 - wisp.y * 0.4)}m`;
-
-    // Check nearby beacon
-    let nearest = null;
-    beacons.forEach(b => {
-      const d = Math.hypot(b.x - wisp.x, b.y - wisp.y);
-      if (d < 95) nearest = b;
-    });
-
-    if (nearest !== activeBeacon) {
-      activeBeacon = nearest;
-      if (nearest && state.roamMode) {
-        if (!state.attunedBeacons.has(nearest.id)) {
-          state.attunedBeacons.add(nearest.id);
-          els.relicCounter.textContent = `Beacons Attuned: ${state.attunedBeacons.size} / ${beacons.length}`;
-        }
-        els.beaconPromptType.textContent = nearest.type;
-        els.beaconPromptTitle.textContent = nearest.title;
-        els.beaconPromptDesc.textContent = nearest.desc;
-        els.beaconActionBtn.textContent = nearest.actionLabel;
-        els.beaconPrompt.classList.remove('hidden');
-      } else {
-        els.beaconPrompt.classList.add('hidden');
-      }
-    }
+  if (!url) {
+    showToast('No stream URL attached to this archive yet. Use mirrors to download.');
+    return;
   }
 
-  function drawMountainLayer(offsetFactor, baseY, color, amp) {
-    ctx.beginPath();
-    ctx.moveTo(0, height);
-    for (let sx = 0; sx <= width + 40; sx += 40) {
-      const wx = sx + cameraX * offsetFactor;
-      const mountainY =
-        baseY -
-        cameraY * (offsetFactor * 0.4) +
-        Math.sin(wx * 0.0032) * amp +
-        Math.cos(wx * 0.0085) * (amp * 0.45);
-      ctx.lineTo(sx, mountainY);
-    }
-    ctx.lineTo(width, height);
-    ctx.closePath();
-    ctx.fillStyle = color;
-    ctx.fill();
-  }
+  els.inlinePlayerCurtain.classList.add('hidden');
+  els.inlineVideoMount.classList.remove('hidden');
+  els.inlineVideoMount.innerHTML = '';
 
-  function render(time) {
-    updatePhysics(time);
-    ctx.clearRect(0, 0, width, height);
-
-    // Subtle celestial ring in sky
-    const sunX = 1350 - cameraX * 0.25;
-    const sunY = 230 - cameraY * 0.15;
-    const halo = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 240);
-    halo.addColorStop(0, 'rgba(184, 149, 84, 0.22)');
-    halo.addColorStop(0.45, 'rgba(142, 25, 34, 0.09)');
-    halo.addColorStop(1, 'rgba(7, 7, 9, 0)');
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(sunX, sunY, 240, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Parallax mountain & ruin ridges (Sky aesthetic in Obsidian tones)
-    drawMountainLayer(0.2, height * 0.66, '#0d0c10', 65);
-    drawMountainLayer(0.45, height * 0.78, '#0a090d', 52);
-    drawMountainLayer(0.75, height * 0.9, '#070709', 38);
-
-    // Constellation lines connecting server monoliths
-    ctx.save();
-    ctx.strokeStyle = 'rgba(184, 149, 84, 0.12)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 8]);
-    ctx.beginPath();
-    beacons.forEach((b, idx) => {
-      const sx = b.x - cameraX;
-      const sy = b.y - cameraY;
-      if (idx === 0) ctx.moveTo(sx, sy);
-      else ctx.lineTo(sx, sy);
-    });
-    ctx.stroke();
-    ctx.restore();
-
-    // Drifting ambient motes
-    motes.forEach(m => {
-      m.y += m.speedY;
-      if (m.y < 0) m.y = worldHeight;
-      const sx = m.x - cameraX;
-      const sy = m.y - cameraY;
-      if (sx < -20 || sx > width + 20 || sy < -20 || sy > height + 20) return;
-
-      const alpha = 0.25 + 0.45 * Math.sin(time * 0.002 + m.phase);
-      ctx.fillStyle = m.isCrimson
-        ? `rgba(181, 36, 47, ${alpha})`
-        : `rgba(232, 225, 213, ${alpha * 0.75})`;
-      ctx.beginPath();
-      ctx.arc(sx, sy, m.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    // Draw Beacons / Monoliths
-    beacons.forEach(b => {
-      const sx = b.x - cameraX;
-      const sy = b.y - cameraY;
-      const pulse = 1 + Math.sin(time * 0.003 + b.x) * 0.18;
-      const attuned = state.attunedBeacons.has(b.id);
-
-      // Beacon Aura
-      const grad = ctx.createRadialGradient(sx, sy, 2, sx, sy, 44 * pulse);
-      grad.addColorStop(0, attuned ? 'rgba(184, 149, 84, 0.5)' : 'rgba(181, 36, 47, 0.42)');
-      grad.addColorStop(1, 'rgba(7, 7, 9, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(sx, sy, 44 * pulse, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Monolith Diamond Pillar
-      ctx.save();
-      ctx.translate(sx, sy);
-      ctx.strokeStyle = attuned ? '#b89554' : '#e8e1d5';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(0, -18);
-      ctx.lineTo(10, 0);
-      ctx.lineTo(0, 18);
-      ctx.lineTo(-10, 0);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(13, 13, 16, 0.9)';
-      ctx.fill();
-      ctx.stroke();
-
-      // Inner Core
-      ctx.fillStyle = attuned ? '#b89554' : '#b5242f';
-      ctx.beginPath();
-      ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Label
-      ctx.font = '600 11px "Cinzel", serif';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(232, 225, 213, 0.85)';
-      ctx.fillText(b.title, 0, -26);
-      ctx.restore();
-    });
-
-    // Draw Player Wisp Trail & Light Spirit
-    if (wisp.trail.length > 1) {
-      for (let i = 0; i < wisp.trail.length; i++) {
-        const pt = wisp.trail[i];
-        const ratio = i / wisp.trail.length;
-        ctx.fillStyle = `rgba(184, 149, 84, ${ratio * 0.35})`;
-        ctx.beginPath();
-        ctx.arc(pt.x - cameraX, pt.y - cameraY, ratio * 5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    const wx = wisp.x - cameraX;
-    const wy = wisp.y - cameraY;
-    const wispGlow = ctx.createRadialGradient(wx, wy, 2, wx, wy, 32);
-    wispGlow.addColorStop(0, 'rgba(255, 245, 225, 0.95)');
-    wispGlow.addColorStop(0.35, 'rgba(184, 149, 84, 0.45)');
-    wispGlow.addColorStop(1, 'rgba(184, 149, 84, 0)');
-    ctx.fillStyle = wispGlow;
-    ctx.beginPath();
-    ctx.arc(wx, wy, 32, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#fff9ee';
-    ctx.beginPath();
-    ctx.arc(wx, wy, 4.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    requestAnimationFrame(render);
-  }
-
-  requestAnimationFrame(render);
-}
-
-function toggleRoam(forceState = null) {
-  state.roamMode = forceState !== null ? forceState : !state.roamMode;
-  els.toggleRoamBtn.classList.toggle('active', state.roamMode);
-  els.worldHeroContent.classList.toggle('roam-faded', state.roamMode);
-  els.roamBtnText.textContent = state.roamMode
-    ? 'Roaming Active (WASD / Click • Exit)'
-    : 'Enter Free Roam (WASD / Mouse)';
-  els.realmIndicator.textContent = state.roamMode
-    ? 'FREE ROAM // SEEK THE MONOLITHS'
-    : 'REALM I // THE OBSIDIAN HORIZON';
-
-  if (!state.roamMode) {
-    els.beaconPrompt.classList.add('hidden');
+  const isDirect = /\.(mp4|webm|ogg|mkv)(\?.*)?$/i.test(url);
+  if (isDirect) {
+    const video = document.createElement('video');
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.src = url;
+    els.inlineVideoMount.appendChild(video);
   } else {
-    showToast('Free Roam active: Glide with WASD, Arrow Keys, or Click anywhere in the sky.');
+    const iframe = document.createElement('iframe');
+    iframe.src = url;
+    iframe.allow = 'autoplay; fullscreen; encrypted-media';
+    iframe.allowFullscreen = true;
+    els.inlineVideoMount.appendChild(iframe);
   }
 }
 
-/* =========================================================================
-   EVENT LISTENERS & HELPERS
-   ========================================================================= */
-function bindEvents() {
-  window.addEventListener('scroll', () => {
-    els.header.classList.toggle('scrolled', window.scrollY > 30);
+function bindHomeEvents() {
+  els.closeInlineBtn.addEventListener('click', () => {
+    resetInlineVideo();
+    els.inlineSanctuary.classList.add('hidden');
   });
 
-  els.toggleRoamBtn.addEventListener('click', () => toggleRoam());
-  els.focusRoamHintBtn.addEventListener('click', () => toggleRoam(true));
+  els.inlinePlayBtn.addEventListener('click', playInlineStream);
 
-  // Media Category & Filters
   els.catTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       els.catTabs.forEach(t => t.classList.remove('active'));
@@ -1310,80 +697,717 @@ function bindEvents() {
     els.catTabs.forEach(t => t.classList.toggle('active', t.dataset.category === 'all'));
     renderMediaGrid();
   });
+}
 
-  // Custom Server Space Configurator
-  [els.rentalServerSelect, els.rentalDurationSelect, els.rentalTierSelect, els.storageSlider].forEach(el => {
-    el.addEventListener('input', updateCustomRentalCalculator);
-  });
+/* =========================================================================
+   LIBRARIES PAGE: EXPANDABLE ARCHIVAL LEDGER
+   ========================================================================= */
+function renderLibraryLedger() {
+  els.libraryLedger.innerHTML = '';
+  if (els.libraryCountLabel) els.libraryCountLabel.textContent = `${VORTEX_LIBRARIES.length} Libraries Indexed`;
 
-  els.reserveCustomBtn.addEventListener('click', () => {
-    if (state.pendingLease) openLeaseModal(state.pendingLease);
-  });
+  VORTEX_LIBRARIES.forEach((lib, idx) => {
+    const entry = document.createElement('div');
+    entry.className = 'ledger-entry';
 
-  // Modals Close
-  els.closeDownloadModal.addEventListener('click', closeDownloadModal);
-  els.downloadModal.addEventListener('click', e => {
-    if (e.target === els.downloadModal) closeDownloadModal();
-  });
+    entry.innerHTML = `
+      <div class="ledger-summary">
+        <div class="ledger-num">${lib.roman}</div>
+        <div class="ledger-title-col">
+          <h3>${escapeHtml(lib.title)}</h3>
+          <span>${escapeHtml(lib.code)} • ${escapeHtml(lib.subtitle)}</span>
+        </div>
+        <div class="ledger-desc-col">${escapeHtml(lib.description)}</div>
+        <div class="ledger-size-col">${escapeHtml(lib.size)}</div>
+        <div class="ledger-toggle-col">${idx === 0 ? 'Collapse −' : 'Expand Manifest +'}</div>
+      </div>
 
-  els.openUploadModalBtn.addEventListener('click', openUploadModal);
-  els.closeUploadModal.addEventListener('click', closeUploadModal);
-  els.uploadModal.addEventListener('click', e => {
-    if (e.target === els.uploadModal) closeUploadModal();
-  });
+      <div class="ledger-drawer ${idx === 0 ? '' : 'hidden'}">
+        <div class="ledger-files-list">
+          <div class="block-label"><span>PACK VOLUMES</span><span>SHA256: ${escapeHtml(lib.checksum)}</span></div>
+          ${lib.files.map(f => `
+            <a href="${f.url}" class="ledger-file-item" download>
+              <strong>${escapeHtml(f.title)}</strong>
+              <span>${escapeHtml(f.size)} ⬇</span>
+            </a>
+          `).join('')}
+        </div>
+        <div class="inline-mirrors-list">
+          <div class="block-label"><span>SERVER MIRRORS</span><span>Direct Bulk Pull</span></div>
+          ${lib.mirrors.map(m => `
+            <a href="${m.url}" class="mirror-card" download>
+              <div class="mirror-info">
+                <strong>${escapeHtml(m.server)}</strong>
+                <span>${escapeHtml(m.format)} • ${escapeHtml(m.size)}</span>
+              </div>
+              <span class="mirror-dl-tag">Pull Pack ⬇</span>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    `;
 
-  els.closeLeaseModal.addEventListener('click', closeLeaseModal);
-  els.leaseModal.addEventListener('click', e => {
-    if (e.target === els.leaseModal) closeLeaseModal();
-  });
+    const summary = entry.querySelector('.ledger-summary');
+    const drawer = entry.querySelector('.ledger-drawer');
+    const toggleLabel = entry.querySelector('.ledger-toggle-col');
 
-  els.confirmLeaseBtn.addEventListener('click', () => {
-    const token = 'VTX-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-    closeLeaseModal();
-    showToast(`Allocation confirmed! Sanctuary Token: ${token}`);
-  });
-
-  // Deploy New File Form
-  els.uploadForm.addEventListener('submit', e => {
-    e.preventDefault();
-    const payload = buildPayloadFromForm();
-    let existing = [];
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) existing = JSON.parse(raw);
-    } catch (_) {}
-    existing.unshift(payload);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
-    state.items.unshift(payload);
-
-    renderMediaGrid();
-    els.uploadForm.reset();
-    closeUploadModal();
-    showToast(`Indexed "${payload.title}" into the download vault.`);
-  });
-
-  els.copyCodeBtn.addEventListener('click', () => {
-    const payload = buildPayloadFromForm();
-    const json = JSON.stringify(payload, null, 2);
-    navigator.clipboard?.writeText(json).then(() => {
-      showToast('JSON copied! Paste inside VORTEX_MEDIA in script.js.');
-    }).catch(() => {
-      console.log(json);
-      showToast('Printed JSON to browser console.');
+    summary.addEventListener('click', () => {
+      const isHidden = drawer.classList.toggle('hidden');
+      toggleLabel.textContent = isHidden ? 'Expand Manifest +' : 'Collapse −';
     });
-  });
 
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      closeDownloadModal();
-      closeUploadModal();
-      closeLeaseModal();
-    }
+    entry.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', e => {
+        if (a.getAttribute('href').startsWith('#')) e.preventDefault();
+        showToast(`Initiating bulk transfer from ${state.activeServer}...`);
+      });
+    });
+
+    els.libraryLedger.appendChild(entry);
   });
 }
 
+/* =========================================================================
+   SERVERS PAGE: MONOLITHS, STORAGE LEASING & EXPRESS CONDUITS
+   ========================================================================= */
+function renderMonoliths() {
+  els.monolithsGrid.innerHTML = '';
+  VORTEX_SERVERS.forEach(srv => {
+    const slab = document.createElement('div');
+    slab.className = 'monolith-slab';
+    slab.innerHTML = `
+      <span class="mono-tag">${escapeHtml(srv.region.toUpperCase())}</span>
+      <h3>${escapeHtml(srv.id)}</h3>
+      <div class="monolith-stats">
+        <div><span>LATENCY</span>${srv.ping}</div>
+        <div><span>STATUS</span>${srv.load}</div>
+        <div><span>AVAILABLE</span>${srv.capacity}</div>
+        <div><span>UPLINK</span>${srv.port}</div>
+      </div>
+    `;
+    els.monolithsGrid.appendChild(slab);
+  });
+}
+
+function renderPlans() {
+  els.plansGrid.innerHTML = '';
+  VORTEX_PLANS.forEach(plan => {
+    const card = document.createElement('article');
+    card.className = `plan-card ${plan.recommended ? 'recommended' : ''}`;
+    card.innerHTML = `
+      <div>
+        <span class="mono-tag">${escapeHtml(plan.tier)}</span>
+        <h3 class="plan-name">${escapeHtml(plan.name)}</h3>
+        <p class="plan-space">${escapeHtml(plan.space)}</p>
+        <div class="plan-price">${escapeHtml(plan.price)} <span>${escapeHtml(plan.period)}</span></div>
+        <ul class="plan-features">
+          ${plan.features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+        </ul>
+      </div>
+      <button class="btn-primary-crimson btn-sm">Lease ${escapeHtml(plan.name)}</button>
+    `;
+
+    card.querySelector('button').addEventListener('click', () => {
+      showInlineContract({
+        host: state.activeServer,
+        space: plan.space,
+        term: 'Monthly Recurring',
+        protection: 'Sanctum AES-256 Standard',
+        total: `${plan.price} ${plan.period}`
+      });
+    });
+
+    els.plansGrid.appendChild(card);
+  });
+}
+
+function updateCustomRentalCalculator() {
+  const tb = Number(els.storageSlider.value);
+  const server = els.rentalServerSelect.value || state.activeServer;
+  const durOpt = els.rentalDurationSelect.selectedOptions[0];
+  const months = Number(durOpt.value);
+  const discount = Number(durOpt.dataset.discount || 1);
+  const tierMult = Number(els.rentalTierSelect.value);
+
+  const monthly = (6 + tb * 4.5 * tierMult) * discount;
+  const total = monthly * months;
+
+  els.storageValueDisplay.textContent = `${tb} TB`;
+  els.customPriceDisplay.textContent = `$${monthly.toFixed(2)} / mo`;
+  els.customSpecsSummary.textContent = `Monolith: ${server} • ${tb} TB • ${months} Month(s) • Total: $${total.toFixed(2)}`;
+
+  state.pendingLease = {
+    host: server,
+    space: `${tb} TB Isolated Partition`,
+    term: `${months} Month(s)`,
+    protection: els.rentalTierSelect.selectedOptions[0].textContent,
+    total: `$${total.toFixed(2)} ($${monthly.toFixed(2)}/mo)`
+  };
+}
+
+function showInlineContract(data) {
+  els.inlineContractBody.innerHTML = `
+    <div class="lease-row"><span>Host Server</span><strong>${escapeHtml(data.host)}</strong></div>
+    <div class="lease-row"><span>Allocated Space</span><strong>${escapeHtml(data.space)}</strong></div>
+    <div class="lease-row"><span>Term / Delivery</span><strong>${escapeHtml(data.term)}</strong></div>
+    <div class="lease-row"><span>Protection</span><strong>${escapeHtml(data.protection)}</strong></div>
+    <div class="lease-row"><span>Total Cost</span><strong>${escapeHtml(data.total)}</strong></div>
+  `;
+  els.inlineContract.classList.remove('hidden');
+  els.inlineContract.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderFastServices() {
+  els.servicesGrid.innerHTML = '';
+  VORTEX_FAST_SERVICES.forEach(srv => {
+    const row = document.createElement('div');
+    row.className = 'service-ledger-row';
+    row.innerHTML = `
+      <span class="mono-tag">${escapeHtml(srv.code)}</span>
+      <h3>${escapeHtml(srv.title)}</h3>
+      <p>${escapeHtml(srv.description)}</p>
+      <span class="service-eta">● ${escapeHtml(srv.eta)}</span>
+      <button class="btn-secondary-brass">${escapeHtml(srv.price)} • Dispatch</button>
+    `;
+    row.querySelector('button').addEventListener('click', () => {
+      showInlineContract({
+        host: state.activeServer,
+        space: srv.title,
+        term: srv.eta,
+        protection: 'Express Protocol Pass',
+        total: srv.price
+      });
+    });
+    els.servicesGrid.appendChild(row);
+  });
+}
+
+function bindServersEvents() {
+  [els.rentalServerSelect, els.rentalDurationSelect, els.rentalTierSelect, els.storageSlider].forEach(el => {
+    el.addEventListener('input', updateCustomRentalCalculator);
+  });
+  els.reserveCustomBtn.addEventListener('click', () => {
+    if (state.pendingLease) showInlineContract(state.pendingLease);
+  });
+  els.closeInlineContract.addEventListener('click', () => {
+    els.inlineContract.classList.add('hidden');
+  });
+  els.confirmInlineContractBtn.addEventListener('click', () => {
+    const token = 'VTX-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+    els.inlineContract.classList.add('hidden');
+    showToast(`Sanctuary Partition Token Minted: ${token}`);
+  });
+}
+
+/* =========================================================================
+   THE FORGE (upload.html) — DEPLOYMENT STUDIO
+   ========================================================================= */
+function bindForgeEvents() {
+  const titleIn = document.getElementById('fgTitle');
+  const catIn = document.getElementById('fgCategory');
+  const yearIn = document.getElementById('fgYear');
+  const qualIn = document.getElementById('fgQuality');
+  const posterIn = document.getElementById('fgPoster');
+  const sizeIn = document.getElementById('fgSize');
+
+  const updatePreview = () => {
+    document.getElementById('prevTitle').textContent = titleIn.value.trim() || 'Untitled Archive';
+    document.getElementById('prevCat').textContent = catIn.value;
+    document.getElementById('prevQual').textContent = qualIn.value;
+    document.getElementById('prevYear').textContent = yearIn.value || '2026';
+    document.getElementById('prevSize').textContent = sizeIn.value.trim() || '—';
+    if (posterIn.value.trim()) {
+      document.getElementById('prevPosterImg').src = posterIn.value.trim();
+    }
+  };
+
+  [titleIn, catIn, yearIn, qualIn, posterIn, sizeIn].forEach(el => el.addEventListener('input', updatePreview));
+
+  // Local File Inspector (Drag & Drop)
+  els.browseFileBtn.addEventListener('click', () => els.forgeFileInput.click());
+  els.forgeFileInput.addEventListener('change', e => {
+    if (e.target.files[0]) inspectLocalFile(e.target.files[0]);
+  });
+
+  ['dragenter', 'dragover'].forEach(ev => {
+    els.forgeDropZone.addEventListener(ev, e => {
+      e.preventDefault();
+      els.forgeDropZone.classList.add('dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach(ev => {
+    els.forgeDropZone.addEventListener(ev, e => {
+      e.preventDefault();
+      els.forgeDropZone.classList.remove('dragover');
+    });
+  });
+  els.forgeDropZone.addEventListener('drop', e => {
+    if (e.dataTransfer.files[0]) inspectLocalFile(e.dataTransfer.files[0]);
+  });
+
+  function inspectLocalFile(file) {
+    const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[._-]+/g, ' ');
+    const mb = file.size / (1024 * 1024);
+    const sizeText = mb >= 1024 ? `${(mb / 1024).toFixed(2)} GB` : `${mb.toFixed(1)} MB`;
+    if (!titleIn.value.trim()) titleIn.value = cleanName;
+    sizeIn.value = sizeText;
+    updatePreview();
+    showToast(`Inspected "${file.name}" (${sizeText})`);
+  }
+
+  function buildForgePayload() {
+    const title = titleIn.value.trim() || 'Untitled Archive';
+    const sub = document.getElementById('fgSub').value.trim();
+    const category = catIn.value;
+    const year = Number(yearIn.value) || 2026;
+    const quality = qualIn.value;
+    const poster = posterIn.value.trim() || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80';
+    const size = sizeIn.value.trim() || '4.2 GB';
+    const streamUrl = document.getElementById('fgStream').value.trim();
+    const server = els.fgServer.value || VORTEX_SERVERS[0].id;
+    const dlUrl = document.getElementById('fgDownload').value.trim() || streamUrl;
+    const synopsis = document.getElementById('fgDesc').value.trim() || 'Engraved into the VORTEX Sanctuary via The Forge.';
+
+    return {
+      id: `VTX-${state.items.length + 101}`,
+      category,
+      title,
+      subtitle: sub ? sub.toUpperCase() : `${quality} ARCHIVE`,
+      year,
+      quality,
+      size,
+      sizeNumeric: parseFloat(size) || 4.0,
+      poster,
+      backdrop: poster,
+      synopsis,
+      checksum: 'f91c20b4e7d2...1108a3bc',
+      streamUrl,
+      mirrors: [
+        { server, format: `${quality} Master`, size, url: dlUrl }
+      ]
+    };
+  }
+
+  els.forgeForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const payload = buildForgePayload();
+    state.customItems.unshift(payload);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.customItems));
+    state.items.unshift(payload);
+    renderCustomDeployedList();
+    els.forgeForm.reset();
+    updatePreview();
+    showToast(`Published "${payload.title}"! View it now in Realms & Archive.`);
+  });
+
+  els.fgCopyJsonBtn.addEventListener('click', () => {
+    const json = JSON.stringify(buildForgePayload(), null, 2);
+    navigator.clipboard?.writeText(json).then(() => {
+      showToast('JSON copied! Paste into VORTEX_MEDIA inside script.js.');
+    });
+  });
+
+  els.clearCustomBtn.addEventListener('click', () => {
+    localStorage.removeItem(STORAGE_KEY);
+    state.customItems = [];
+    loadItems();
+    renderCustomDeployedList();
+    showToast('Cleared local Forge entries.');
+  });
+}
+
+function renderCustomDeployedList() {
+  if (!els.customDeployedList) return;
+  els.customDeployedList.innerHTML = '';
+  if (state.customItems.length === 0) {
+    els.customDeployedList.innerHTML = '<p style="font-size:0.8rem;color:var(--ink-muted)">No custom files deployed yet.</p>';
+    return;
+  }
+  state.customItems.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'deployed-item';
+    div.innerHTML = `<strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.size)}</span>`;
+    els.customDeployedList.appendChild(div);
+  });
+}
+
+/* =========================================================================
+   SKY-INSPIRED OPEN WORLD CANVAS (Clouds, Temple Ruins & Winged Cape Spirit)
+   ========================================================================= */
+function initOpenWorldCanvas() {
+  const canvas = els.worldCanvas;
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let width = 0;
+  let height = 0;
+  const worldW = 2400;
+  const worldH = 1200;
+
+  const spirit = {
+    x: 920,
+    y: 490,
+    vx: 0,
+    vy: 0,
+    targetX: null,
+    targetY: null,
+    capePoints: Array.from({ length: 12 }, () => ({ x: 920, y: 490 }))
+  };
+
+  const keys = {};
+  let camX = 380;
+  let camY = 180;
+  let activeBeacon = null;
+
+  // Volumetric-feeling drifting clouds
+  const clouds = Array.from({ length: 16 }, (_, i) => ({
+    x: Math.random() * worldW,
+    y: 360 + (i % 5) * 110 + Math.random() * 50,
+    w: 260 + Math.random() * 280,
+    h: 55 + Math.random() * 45,
+    speed: 0.14 + Math.random() * 0.22,
+    alpha: 0.04 + Math.random() * 0.06
+  }));
+
+  // Floating embers / stars
+  const motes = Array.from({ length: 140 }, () => ({
+    x: Math.random() * worldW,
+    y: Math.random() * worldH,
+    r: Math.random() * 1.9 + 0.5,
+    vy: -(Math.random() * 0.22 + 0.04),
+    phase: Math.random() * Math.PI * 2,
+    crimson: Math.random() > 0.8
+  }));
+
+  // Ancient temple silhouettes along ridges
+  const ruins = [
+    { x: 420, y: 690, pillars: 4, w: 90, h: 120 },
+    { x: 1080, y: 640, pillars: 3, w: 76, h: 140 },
+    { x: 1710, y: 680, pillars: 5, w: 110, h: 115 }
+  ];
+
+  const beacons = [
+    {
+      id: 'b-ru', x: 470, y: 410, type: 'NORTHERN MONOLITH', title: 'Vortex_russian',
+      desc: 'Primary high-speed archive gate. Commune to route downloads here.',
+      action: 'Route via Vortex_russian [E]',
+      run: () => { state.activeServer = 'Vortex_russian'; renderServerNodes(); showToast('Routed through Vortex_russian'); }
+    },
+    {
+      id: 'b-de', x: 1120, y: 330, type: 'CENTRAL MONOLITH', title: 'Vortex_german',
+      desc: 'Balanced obsidian vault. Commune to route downloads here.',
+      action: 'Route via Vortex_german [E]',
+      run: () => { state.activeServer = 'Vortex_german'; renderServerNodes(); showToast('Routed through Vortex_german'); }
+    },
+    {
+      id: 'b-bl', x: 1760, y: 420, type: 'ABYSSAL MONOLITH', title: 'Vortex_bl',
+      desc: 'Deep archive edge mirror. Commune to route downloads here.',
+      action: 'Route via Vortex_bl [E]',
+      run: () => { state.activeServer = 'Vortex_bl'; renderServerNodes(); showToast('Routed through Vortex_bl'); }
+    },
+    {
+      id: 'b-lib', x: 760, y: 620, type: 'REALM GATEWAY', title: 'Grand Libraries',
+      desc: 'Ascend to the multi-terabyte archival preservation ledgers.',
+      action: 'Enter Libraries [E]',
+      run: () => { window.location.href = 'libraries.html'; }
+    },
+    {
+      id: 'b-srv', x: 1450, y: 610, type: 'REALM GATEWAY', title: 'Servers & Leasing',
+      desc: 'Lease custom server partitions or dispatch express conduits.',
+      action: 'Open Leasing [E]',
+      run: () => { window.location.href = 'servers.html'; }
+    },
+    {
+      id: 'b-forge', x: 2050, y: 300, type: 'THE FORGE', title: 'Deploy Sanctuary',
+      desc: 'Travel to The Forge to upload & engrave new archives.',
+      action: 'Enter The Forge [E]',
+      run: () => { window.location.href = 'upload.html'; }
+    }
+  ];
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    width = canvas.width = rect.width;
+    height = canvas.height = rect.height;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  window.addEventListener('keydown', e => {
+    keys[e.key.toLowerCase()] = true;
+    if (e.key.toLowerCase() === 'e' && activeBeacon && state.roamMode) activeBeacon.run();
+  });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+  els.toggleRoamBtn.addEventListener('click', () => setRoam(!state.roamMode));
+  els.focusRoamHintBtn.addEventListener('click', () => setRoam(true));
+  els.beaconActionBtn.addEventListener('click', () => { if (activeBeacon) activeBeacon.run(); });
+
+  canvas.addEventListener('click', e => {
+    const rect = canvas.getBoundingClientRect();
+    const wx = e.clientX - rect.left + camX;
+    const wy = e.clientY - rect.top + camY;
+    const hit = beacons.find(b => Math.hypot(b.x - wx, b.y - wy) < 46);
+    spirit.targetX = hit ? hit.x : wx;
+    spirit.targetY = hit ? hit.y : wy;
+    if (!state.roamMode) setRoam(true);
+  });
+
+  function setRoam(val) {
+    state.roamMode = val;
+    els.toggleRoamBtn.classList.toggle('active', val);
+    els.worldHeroContent.classList.toggle('roam-faded', val);
+    els.roamBtnText.textContent = val ? 'Flight Active (WASD / Click • Exit)' : 'Awaken Spirit Flight (WASD / Click)';
+    els.realmIndicator.textContent = val ? 'SPIRIT FLIGHT // COMMUNE WITH SHRINES' : 'I // THE OBSIDIAN CLOUDSEA';
+    if (!val) els.beaconPrompt.classList.add('hidden');
+  }
+
+  function update(time) {
+    const maxSpeed = 4.8;
+    let dx = 0, dy = 0;
+
+    if (state.roamMode) {
+      if (keys['w'] || keys['arrowup']) dy -= 1;
+      if (keys['s'] || keys['arrowdown']) dy += 1;
+      if (keys['a'] || keys['arrowleft']) dx -= 1;
+      if (keys['d'] || keys['arrowright']) dx += 1;
+
+      if (dx !== 0 || dy !== 0) {
+        spirit.targetX = null; spirit.targetY = null;
+        const len = Math.hypot(dx, dy);
+        spirit.vx += (dx / len) * 0.72;
+        spirit.vy += (dy / len) * 0.72;
+      } else if (spirit.targetX !== null) {
+        const tx = spirit.targetX - spirit.x;
+        const ty = spirit.targetY - spirit.y;
+        const d = Math.hypot(tx, ty);
+        if (d > 8) {
+          spirit.vx += (tx / d) * 0.58;
+          spirit.vy += (ty / d) * 0.58;
+        } else {
+          spirit.targetX = null; spirit.targetY = null;
+        }
+      }
+    } else {
+      spirit.x = 960 + Math.cos(time * 0.00045) * 140;
+      spirit.y = 470 + Math.sin(time * 0.00065) * 65;
+    }
+
+    spirit.vx *= 0.88;
+    spirit.vy *= 0.88;
+    const spd = Math.hypot(spirit.vx, spirit.vy);
+    if (spd > maxSpeed) {
+      spirit.vx = (spirit.vx / spd) * maxSpeed;
+      spirit.vy = (spirit.vy / spd) * maxSpeed;
+    }
+    if (state.roamMode) {
+      spirit.x = Math.max(80, Math.min(worldW - 80, spirit.x + spirit.vx));
+      spirit.y = Math.max(90, Math.min(worldH - 110, spirit.y + spirit.vy));
+    }
+
+    // Physics cape ribbon segments
+    spirit.capePoints[0] = { x: spirit.x, y: spirit.y };
+    for (let i = 1; i < spirit.capePoints.length; i++) {
+      const prev = spirit.capePoints[i - 1];
+      const cur = spirit.capePoints[i];
+      cur.x += (prev.x - cur.x) * 0.34;
+      cur.y += (prev.y - cur.y + 1.2) * 0.34;
+    }
+
+    const targetCamX = Math.max(0, Math.min(worldW - width, spirit.x - width * 0.55));
+    const targetCamY = Math.max(0, Math.min(worldH - height, spirit.y - height * 0.5));
+    camX += (targetCamX - camX) * 0.055;
+    camY += (targetCamY - camY) * 0.055;
+
+    els.coordReadout.textContent = `${String(Math.round(spirit.x)).padStart(4, '0')} : ${String(Math.round(spirit.y)).padStart(4, '0')} • ${Math.round(1800 - spirit.y * 0.4)}m`;
+
+    let near = null;
+    beacons.forEach(b => { if (Math.hypot(b.x - spirit.x, b.y - spirit.y) < 95) near = b; });
+
+    if (near !== activeBeacon) {
+      activeBeacon = near;
+      if (near && state.roamMode) {
+        if (!state.attunedBeacons.has(near.id)) {
+          state.attunedBeacons.add(near.id);
+          els.relicCounter.textContent = `Shrines Lit: ${state.attunedBeacons.size} / ${beacons.length}`;
+        }
+        els.beaconPromptType.textContent = near.type;
+        els.beaconPromptTitle.textContent = near.title;
+        els.beaconPromptDesc.textContent = near.desc;
+        els.beaconActionBtn.textContent = near.action;
+        els.beaconPrompt.classList.remove('hidden');
+      } else {
+        els.beaconPrompt.classList.add('hidden');
+      }
+    }
+  }
+
+  function drawRidge(factor, baseY, color, amp) {
+    ctx.beginPath();
+    ctx.moveTo(0, height);
+    for (let sx = 0; sx <= width + 40; sx += 40) {
+      const wx = sx + camX * factor;
+      const ry = baseY - camY * (factor * 0.35) + Math.sin(wx * 0.003) * amp + Math.cos(wx * 0.008) * (amp * 0.4);
+      ctx.lineTo(sx, ry);
+    }
+    ctx.lineTo(width, height);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function render(time) {
+    update(time);
+    ctx.clearRect(0, 0, width, height);
+
+    // Astrolabe Celestial Eclipse
+    const moonX = 1420 - camX * 0.22;
+    const moonY = 210 - camY * 0.14;
+    const halo = ctx.createRadialGradient(moonX, moonY, 8, moonX, moonY, 240);
+    halo.addColorStop(0, 'rgba(187, 151, 86, 0.24)');
+    halo.addColorStop(0.45, 'rgba(136, 24, 33, 0.08)');
+    halo.addColorStop(1, 'rgba(6, 6, 8, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(moonX, moonY, 240, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(moonX, moonY);
+    ctx.rotate(time * 0.00008);
+    ctx.strokeStyle = 'rgba(187, 151, 86, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(0, 0, 125, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([4, 9]);
+    ctx.beginPath(); ctx.arc(0, 0, 155, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    // Distant ridges + Temple Ruins
+    drawRidge(0.2, height * 0.68, '#0c0b10', 65);
+    ruins.forEach(r => {
+      const rx = r.x - camX * 0.45;
+      const ry = r.y - camY * 0.3;
+      ctx.fillStyle = '#09090d';
+      for (let p = 0; p < r.pillars; p++) {
+        ctx.fillRect(rx + p * (r.w / r.pillars), ry - r.h, 8, r.h);
+      }
+      ctx.fillRect(rx - 6, ry - r.h - 10, r.w + 4, 10);
+    });
+    drawRidge(0.5, height * 0.8, '#09080c', 50);
+
+    // Drifting Cloud Sea Layers
+    clouds.forEach(c => {
+      c.x += c.speed;
+      if (c.x - c.w > worldW) c.x = -c.w;
+      const sx = c.x - camX * 0.6;
+      const sy = c.y - camY * 0.5;
+      const grad = ctx.createRadialGradient(sx, sy, 10, sx, sy, c.w * 0.6);
+      grad.addColorStop(0, `rgba(233, 226, 214, ${c.alpha})`);
+      grad.addColorStop(1, 'rgba(6, 6, 8, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(sx, sy, c.w * 0.6, c.h, 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    drawRidge(0.8, height * 0.92, '#060608', 35);
+
+    // Ambient Stars / Embers
+    motes.forEach(m => {
+      m.y += m.vy;
+      if (m.y < 0) m.y = worldH;
+      const sx = m.x - camX;
+      const sy = m.y - camY;
+      if (sx < -20 || sx > width + 20 || sy < -20 || sy > height + 20) return;
+      const a = 0.25 + 0.45 * Math.sin(time * 0.002 + m.phase);
+      ctx.fillStyle = m.crimson ? `rgba(182, 37, 48, ${a})` : `rgba(233, 226, 214, ${a * 0.7})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Shrines / Monoliths + Sky Light Beams
+    beacons.forEach(b => {
+      const sx = b.x - camX;
+      const sy = b.y - camY;
+      const lit = state.attunedBeacons.has(b.id);
+      const pulse = 1 + Math.sin(time * 0.003 + b.x) * 0.16;
+
+      if (lit) {
+        const beam = ctx.createLinearGradient(sx, sy, sx, sy - 320);
+        beam.addColorStop(0, 'rgba(187, 151, 86, 0.22)');
+        beam.addColorStop(1, 'rgba(187, 151, 86, 0)');
+        ctx.fillStyle = beam;
+        ctx.fillRect(sx - 5, sy - 320, 10, 320);
+      }
+
+      const aura = ctx.createRadialGradient(sx, sy, 2, sx, sy, 42 * pulse);
+      aura.addColorStop(0, lit ? 'rgba(187, 151, 86, 0.48)' : 'rgba(182, 37, 48, 0.38)');
+      aura.addColorStop(1, 'rgba(6, 6, 8, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 42 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.strokeStyle = lit ? '#bb9756' : '#e9e2d6';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(0, -18); ctx.lineTo(10, 0); ctx.lineTo(0, 18); ctx.lineTo(-10, 0);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(12, 12, 15, 0.92)';
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = lit ? '#bb9756' : '#b62530';
+      ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI * 2); ctx.fill();
+
+      ctx.font = '600 11px "Cinzel", serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(233, 226, 214, 0.88)';
+      ctx.fillText(b.title, 0, -26);
+      ctx.restore();
+    });
+
+    // Draw Winged Spirit & Flowing Cape Ribbon
+    ctx.beginPath();
+    spirit.capePoints.forEach((pt, idx) => {
+      const px = pt.x - camX;
+      const py = pt.y - camY;
+      if (idx === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.strokeStyle = 'rgba(187, 151, 86, 0.55)';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    const sx = spirit.x - camX;
+    const sy = spirit.y - camY;
+    const wispGlow = ctx.createRadialGradient(sx, sy, 2, sx, sy, 34);
+    wispGlow.addColorStop(0, 'rgba(255, 248, 232, 0.95)');
+    wispGlow.addColorStop(0.4, 'rgba(187, 151, 86, 0.42)');
+    wispGlow.addColorStop(1, 'rgba(187, 151, 86, 0)');
+    ctx.fillStyle = wispGlow;
+    ctx.beginPath(); ctx.arc(sx, sy, 34, 0, Math.PI * 2); ctx.fill();
+
+    // Subtle Spirit Head & Wings
+    ctx.fillStyle = '#fff9ee';
+    ctx.beginPath(); ctx.arc(sx, sy - 3, 4, 0, Math.PI * 2); ctx.fill();
+
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame(render);
+}
+
+/* =========================================================================
+   HELPERS
+   ========================================================================= */
 let toastTimer;
 function showToast(msg) {
+  if (!els.vaultToast) return;
   els.vaultToast.textContent = msg;
   els.vaultToast.classList.add('show');
   clearTimeout(toastTimer);
