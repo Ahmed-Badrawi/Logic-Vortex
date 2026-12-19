@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VORTEX // Grand Libraries</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="libraries">
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <header class="vault-header scrolled" id="vaultHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-emblem">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45"/>
+            <path d="M20 5C28.28 5 35 11.72 35 20C35 25.2 31.8 29.5 26.8 31.3C22 33 16.5 31.2 13.7 27C11.3 23.4 12.2 18 16 15.7C19 13.9 22.8 15 24.2 18C25.3 20.3 24 23 21.4 23.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="2.2" fill="#9e1b24"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">VORTEX</span>
+          <span class="brand-sub">GRAND LIBRARIES • MASTER PACKS</span>
+        </span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-anchor">Realms &amp; Archive</a>
+        <a href="libraries.html" class="nav-anchor active">Grand Libraries</a>
+        <a href="servers.html" class="nav-anchor">Servers &amp; Leasing</a>
+        <a href="upload.html" class="nav-anchor">The Forge (Upload)</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="upload.html" class="btn-upload">
+          <span class="pulse-dot"></span>
+          <span>Deploy Library</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <section class="subpage-banner">
+      <div class="subpage-banner-inner">
+        <span class="mono-tag">CHAMBER OF PRESERVATION</span>
+        <h1 class="subpage-title">The Grand Libraries</h1>
+        <p class="subpage-lead">
+          Multi-terabyte archival vaults curated for bulk extraction. Expand any ledger row below to inspect its directory tree, verify SHA-256 integrity, or pull directly from Vortex_russian, Vortex_german, and Vortex_bl.
+        </p>
+      </div>
+    </section>
+
+    <section class="server-telemetry">
+      <div class="telemetry-inner">
+        <div class="telemetry-label">
+          <span class="status-led"></span>
+          <span>Active Mirror Gate:</span>
+        </div>
+        <div class="server-nodes" id="serverNodes"></div>
+        <div class="archive-counter" id="libraryCountLabel">4 Libraries Indexed</div>
+      </div>
+    </section>
+
+    <section class="realm-section">
+      <!-- Editorial Accordion Ledger (Replaces generic grid boxes) -->
+      <div class="library-ledger" id="libraryLedger"></div>
+    </section>
+  </main>
+
+  <footer class="vault-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-title">VORTEX</span>
+        <p>Classical open-world cinema archive &amp; sovereign server network.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Archive</a>
+        <a href="libraries.html">Libraries</a>
+        <a href="servers.html">Servers</a>
+        <a href="upload.html">The Forge</a>
+      </div>
+      <div class="footer-meta">
+        <span>VORTEX_RUSSIAN</span>
+        <span>•</span>
+        <span>VORTEX_GERMAN</span>
+        <span>•</span>
+        <span>VORTEX_BL</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="vault-toast" id="vaultToast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
