@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VORTEX // Servers &amp; Storage Leasing</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="servers">
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <header class="vault-header scrolled" id="vaultHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-emblem">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.45"/>
+            <path d="M20 5C28.28 5 35 11.72 35 20C35 25.2 31.8 29.5 26.8 31.3C22 33 16.5 31.2 13.7 27C11.3 23.4 12.2 18 16 15.7C19 13.9 22.8 15 24.2 18C25.3 20.3 24 23 21.4 23.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="2.2" fill="#9e1b24"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">VORTEX</span>
+          <span class="brand-sub">MONOLITHS • STORAGE &amp; CONDUITS</span>
+        </span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-anchor">Realms &amp; Archive</a>
+        <a href="libraries.html" class="nav-anchor">Grand Libraries</a>
+        <a href="servers.html" class="nav-anchor active">Servers &amp; Leasing</a>
+        <a href="upload.html" class="nav-anchor">The Forge (Upload)</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="upload.html" class="btn-upload">
+          <span class="pulse-dot"></span>
+          <span>Deploy File</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <section class="subpage-banner">
+      <div class="subpage-banner-inner">
+        <span class="mono-tag">SOVEREIGN INFRASTRUCTURE</span>
+        <h1 class="subpage-title">Server Monoliths &amp; Space Leasing</h1>
+        <p class="subpage-lead">
+          Lease isolated encrypted partitions across <strong>Vortex_russian</strong>, <strong>Vortex_german</strong>, and <strong>Vortex_bl</strong>, or dispatch express network protocols.
+        </p>
+      </div>
+    </section>
+
+    <!-- Live Monolith Slabs -->
+    <section class="realm-section">
+      <div class="section-header-bar">
+        <div>
+          <span class="mono-tag">01 // MONOLITH TELEMETRY</span>
+          <h2 class="section-heading">Active Server Sanctuaries</h2>
+        </div>
+      </div>
+      <div class="monoliths-grid" id="monolithsGrid"></div>
+    </section>
+
+    <!-- Storage Packages & Custom Configurator -->
+    <section class="realm-section">
+      <div class="section-header-bar">
+        <div>
+          <span class="mono-tag">02 // PARTITION LEASING</span>
+          <h2 class="section-heading">Vault Packages &amp; Custom Space</h2>
+        </div>
+      </div>
+
+      <div class="plans-architectural" id="plansGrid"></div>
+
+      <div class="custom-rental-panel">
+        <div class="rental-panel-header">
+          <div>
+            <span class="mono-tag">BESPOKE ALLOCATION</span>
+            <h3>Custom Partition Configurator</h3>
+            <p>Tailor exact storage volume, host monolith, and redundancy protocol.</p>
+          </div>
+          <div class="estimated-price-box">
+            <span class="price-caption">ESTIMATED LEASE</span>
+            <strong id="customPriceDisplay">$24.00 / mo</strong>
+          </div>
+        </div>
+
+        <div class="configurator-grid">
+          <div class="config-control">
+            <label for="rentalServerSelect">Host Monolith</label>
+            <select id="rentalServerSelect" class="vault-select full-width"></select>
+          </div>
+
+          <div class="config-control">
+            <label for="rentalDurationSelect">Lease Term</label>
+            <select id="rentalDurationSelect" class="vault-select full-width">
+              <option value="1" data-discount="1">1 Month (Standard)</option>
+              <option value="3" data-discount="0.9">3 Months (10% Off)</option>
+              <option value="12" data-discount="0.78">12 Months (22% Off)</option>
+            </select>
+          </div>
+
+          <div class="config-control">
+            <label for="rentalTierSelect">Encryption &amp; Redundancy</label>
+            <select id="rentalTierSelect" class="vault-select full-width">
+              <option value="1">Standard AES-256 Vault</option>
+              <option value="1.25">Dual-Mirror Redundancy (+25%)</option>
+              <option value="1.5">Zero-Knowledge Tri-Node (+50%)</option>
+            </select>
+          </div>
+
+          <div class="config-control slider-control">
+            <div class="slider-top">
+              <label for="storageSlider">Allocated Capacity:</label>
+              <strong id="storageValueDisplay">4 TB</strong>
+            </div>
+            <input type="range" id="storageSlider" min="1" max="50" value="4" step="1" />
+            <div class="slider-scale">
+              <span>1 TB</span>
+              <span>15 TB</span>
+              <span>30 TB</span>
+              <span>50 TB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="configurator-footer">
+          <div class="specs-summary" id="customSpecsSummary">Node: Vortex_russian • 4 TB</div>
+          <button class="btn-primary-crimson" id="reserveCustomBtn">Generate Allocation Contract</button>
+        </div>
+
+        <!-- Inline Contract Receipt (Appears right on the page!) -->
+        <div class="inline-contract hidden" id="inlineContract">
+          <div class="contract-header">
+            <span class="mono-tag">CONTRACT ISSUED</span>
+            <button class="btn-close-inline" id="closeInlineContract">Dismiss ✕</button>
+          </div>
+          <div class="contract-body" id="inlineContractBody"></div>
+          <div class="contract-footer">
+            <button class="btn-primary-crimson" id="confirmInlineContractBtn">Confirm &amp; Mint Sanctuary Token</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fast Services Ledger -->
+    <section class="realm-section">
+      <div class="section-header-bar">
+        <div>
+          <span class="mono-tag">03 // EXPRESS CONDUITS</span>
+          <h2 class="section-heading">Fast Server Services</h2>
+        </div>
+      </div>
+      <div class="services-ledger" id="servicesGrid"></div>
+    </section>
+  </main>
+
+  <footer class="vault-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-title">VORTEX</span>
+        <p>Classical open-world cinema archive &amp; sovereign server network.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Archive</a>
+        <a href="libraries.html">Libraries</a>
+        <a href="servers.html">Servers</a>
+        <a href="upload.html">The Forge</a>
+      </div>
+      <div class="footer-meta">
+        <span>VORTEX_RUSSIAN</span>
+        <span>•</span>
+        <span>VORTEX_GERMAN</span>
+        <span>•</span>
+        <span>VORTEX_BL</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="vault-toast" id="vaultToast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
