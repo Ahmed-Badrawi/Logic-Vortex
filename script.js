@@ -147,8 +147,8 @@ const VORTEX_MEDIA = [
     checksum: '7902699be42c...5f23879c',
     streamUrl: 'https://playmogo.com/e/5y7aubrnnvec',
     files: [
-      { title: 'S01E01 — The Scorched Reel', size: '4.1 GB', streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', url: '#s01e01' },
-      { title: 'S01E02 — Frequency of Dread', size: '4.3 GB', streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4', url: '#s01e02' }
+      { title: 'S01E01 — The Scorched Reel', size: '4.1 GB', streamUrl: 'https://playmogo.com/e/5y7aubrnnvec', url: '#s01e01' },
+      { title: 'S01E02 — Frequency of Dread', size: '4.3 GB', streamUrl: 'https://playmogo.com/e/5y7aubrnnvec', url: '#s01e02' }
     ],
     mirrors: [
       { server: 'Vortex_russian', format: '4K WEB-DL Pack', size: '34.2 GB', url: '#dl-vtx103-ru' },
