@@ -135,17 +135,17 @@ const VORTEX_MEDIA = [
   {
     id: 'VTX-103',
     category: 'series',
-    title: 'Archive Chamber 44',
-    subtitle: 'SEASON 01 • 8 EPISODES',
-    year: 2025,
+    title: 'Family Matters Season 2',
+    subtitle: 'SEASON 02 • 8 EPISODES',
+    year: 2026,
     quality: '4K',
-    size: '34.2 GB',
+    size: '642.1 MB',
     sizeNumeric: 34.2,
-    poster: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=700&q=80',
+    poster: 'https://i.mydramalist.com/PenWk0_4c.jpg',
     backdrop: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1500&q=80',
     synopsis: 'An acoustic forensics specialist restores burned magnetic tapes from a sealed sanatorium, only to hear events yet to occur.',
     checksum: '7902699be42c...5f23879c',
-    streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+    streamUrl: 'https://playmogo.com/e/5y7aubrnnvec',
     files: [
       { title: 'S01E01 — The Scorched Reel', size: '4.1 GB', streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', url: '#s01e01' },
       { title: 'S01E02 — Frequency of Dread', size: '4.3 GB', streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4', url: '#s01e02' }
