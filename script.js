@@ -1,6 +1,6 @@
 /* =========================================================================
    VORTEX — SHARED DATABASE & MULTI-PAGE ENGINE
-   Edit VORTEX_SERVERS, VORTEX_LIBRARIES, VORTEX_MEDIA, and VORTEX_PLANS below.
+   Supports full HTML Embed Codes (Vimeo, YouTube, etc.) & Direct Video URLs.
    ========================================================================= */
 
 const VORTEX_SERVERS = [
@@ -87,6 +87,11 @@ const VORTEX_LIBRARIES = [
   }
 ];
 
+/* =========================================================================
+   MEDIA DATABASE
+   You can paste full HTML embed codes inside `embedCode` (or `streamUrl`).
+   Use single quotes `'...'` or backticks `` `...` `` around the embed code!
+   ========================================================================= */
 const VORTEX_MEDIA = [
   {
     id: 'VTX-101',
@@ -101,11 +106,12 @@ const VORTEX_MEDIA = [
     backdrop: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1500&q=80',
     synopsis: 'Beneath the frozen North Sea, an isolated excavation rig decodes a transmission older than human civilization.',
     checksum: 'e3b0c44298fc...a495991b',
-    streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+    // مثال على كود تضمين كامل (Vimeo / YouTube / إلخ) باستخدام علامات ``:
+    embedCode: `<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1256885870?autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Shadows of the Dead Abyss"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>`,
     mirrors: [
-      { server: 'Vortex_russian', format: 'MKV • 4K HDR10', size: '14.6 GB', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4' },
-      { server: 'Vortex_german',  format: 'MKV • 1080p',    size: '5.2 GB',  url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4' },
-      { server: 'Vortex_bl',      format: 'MP4 • 1080p',    size: '3.8 GB',  url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4' }
+      { server: 'Vortex_russian', format: 'MKV • 4K HDR10', size: '14.6 GB', url: '#dl-vtx101-ru' },
+      { server: 'Vortex_german',  format: 'MKV • 1080p',    size: '5.2 GB',  url: '#dl-vtx101-de' },
+      { server: 'Vortex_bl',      format: 'MP4 • 1080p',    size: '3.8 GB',  url: '#dl-vtx101-bl' }
     ]
   },
   {
@@ -121,11 +127,25 @@ const VORTEX_MEDIA = [
     backdrop: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1500&q=80',
     synopsis: 'In an empire shrouded by crimson ash, an archivist uncovers forbidden server scriptures powered by erased memories.',
     checksum: '4b227777d4dd...f02080a9',
-    streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
     files: [
-      { title: 'Episode 01 — The Silent Manuscript', size: '1.5 GB', streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4', url: '#ep01' },
-      { title: 'Episode 02 — Keeper of Embers', size: '1.6 GB', streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', url: '#ep02' },
-      { title: 'Episode 03 — Beyond the Black Wall', size: '1.5 GB', streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4', url: '#ep03' }
+      {
+        title: 'Episode 01 — The Silent Manuscript',
+        size: '1.5 GB',
+        embedCode: `<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1256885870?autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Episode 01"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>`,
+        url: '#ep01'
+      },
+      {
+        title: 'Episode 02 — Keeper of Embers',
+        size: '1.6 GB',
+        embedCode: `<iframe width="560" height="315" src="https://www.youtube.com/embed/aqz-KE-bpKQ" title="Episode 02" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`,
+        url: '#ep02'
+      },
+      {
+        title: 'Episode 03 — Beyond the Black Wall',
+        size: '1.5 GB',
+        streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+        url: '#ep03'
+      }
     ],
     mirrors: [
       { server: 'Vortex_german', format: 'HEVC 10-bit Batch', size: '18.4 GB', url: '#dl-vtx102-de' },
@@ -133,34 +153,32 @@ const VORTEX_MEDIA = [
     ]
   },
   {
-    {
     id: 'VTX-103',
     category: 'series',
-    title: 'Family Matters Season 2',
+    title: 'Family Matters Episode 1',
     subtitle: 'SEASON 02 • 8 EPISODES',
-    year: 2026,
+    year: 2025,
     quality: '720p',
     size: '642.1 MB',
-
+    sizeNumeric: 34.2,
     poster: 'https://i.mydramalist.com/PenWk0_4c.jpg',
-
+    backdrop: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1500&q=80',
+    synopsis: 'An acoustic forensics specialist restores burned magnetic tapes from a sealed sanatorium, only to hear events yet to occur.',
+    checksum: '7902699be42c...5f23879c',
     files: [
-        {
-            title: 'S02E01 — The Scorched Reel',
-            size: '4.1 GB',
-            provider: 'vimeo',
-            videoId: '1256885870',
-            streamUrl: 'https://player.vimeo.com/video/1256885870'
-        },
-        {
-            title: 'S02E02 — Frequency of Dread',
-            size: '4.3 GB',
-            provider: 'vimeo',
-            videoId: '1256885870',
-            streamUrl: 'https://player.vimeo.com/video/1256885870'
-        }
-    ]
-}
+      {
+        title: 'S01E01 — The Scorched Reel',
+        size: '4.1 GB',
+        embedCode: `<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1256885870?autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="S01E01"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>`,
+        url: '#s01e01'
+      },
+      {
+        title: 'S01E02 — Frequency of Dread',
+        size: '4.3 GB',
+        streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+        url: '#s01e02'
+      }
+    ],
     mirrors: [
       { server: 'Vortex_russian', format: '4K WEB-DL Pack', size: '34.2 GB', url: '#dl-vtx103-ru' },
       { server: 'Vortex_german',  format: '1080p Pack',     size: '14.0 GB', url: '#dl-vtx103-de' }
@@ -179,7 +197,7 @@ const VORTEX_MEDIA = [
     backdrop: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1500&q=80',
     synopsis: 'A dark classical animation tale of a child who descends beneath a village belltower into a brass metropolis where sleep is harvested.',
     checksum: '2c624232cdd2...217710a4',
-    streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+    embedCode: `<iframe width="560" height="315" src="https://www.youtube.com/embed/aqz-KE-bpKQ" title="The Forgotten Clockwork" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`,
     mirrors: [
       { server: 'Vortex_bl',     format: 'BluRay MKV', size: '4.8 GB', url: '#dl-vtx104-bl' },
       { server: 'Vortex_german', format: 'MP4 1080p',  size: '2.1 GB', url: '#dl-vtx104-de' }
@@ -571,7 +589,7 @@ function openInlineSanctuary(item) {
   els.inlineMirrorsList.innerHTML = '';
   const mirrors = item.mirrors && item.mirrors.length
     ? item.mirrors
-    : [{ server: state.activeServer, format: item.quality, size: item.size, url: item.streamUrl || '#' }];
+    : [{ server: state.activeServer, format: item.quality, size: item.size, url: '#' }];
 
   mirrors.forEach(m => {
     const a = document.createElement('a');
@@ -632,15 +650,27 @@ function resetInlineVideo() {
   els.inlinePlayerCurtain.classList.remove('hidden');
 }
 
+/* =========================================================================
+   UNIVERSAL EMBED CODE & VIDEO PLAYER RENDERER
+   Handles:
+   1. Full HTML Embed Code (e.g. Vimeo <div><iframe>...</div><script>...</script>, YouTube <iframe>)
+   2. Direct Video Files (.mp4, .webm, .mkv)
+   3. Plain Embed URLs (https://player.vimeo.com/video/...)
+   ========================================================================= */
 function playInlineStream() {
   const item = state.activeInlineItem;
   if (!item) return;
 
-  const epUrl = item.files && item.files[state.activeEpisodeIdx]?.streamUrl;
-  const url = epUrl || item.streamUrl;
+  const ep = item.files && item.files[state.activeEpisodeIdx];
+  const rawSource = (
+    (ep && (ep.embedCode || ep.streamUrl)) ||
+    item.embedCode ||
+    item.streamUrl ||
+    ''
+  ).trim();
 
-  if (!url) {
-    showToast('No stream URL attached to this archive yet. Use mirrors to download.');
+  if (!rawSource) {
+    showToast('No embed code or video link attached to this archive yet.');
     return;
   }
 
@@ -648,21 +678,68 @@ function playInlineStream() {
   els.inlineVideoMount.classList.remove('hidden');
   els.inlineVideoMount.innerHTML = '';
 
-  const isDirect = /\.(mp4|webm|ogg|mkv)(\?.*)?$/i.test(url);
-  if (isDirect) {
+  const isHtmlEmbed = /<(iframe|video|div|embed|object|blockquote)\b/i.test(rawSource);
+
+  if (isHtmlEmbed) {
+    mountHtmlEmbedCode(rawSource, els.inlineVideoMount);
+  } else if (/\.(mp4|webm|ogg|mkv)(\?.*)?$/i.test(rawSource)) {
     const video = document.createElement('video');
     video.controls = true;
     video.autoplay = true;
     video.playsInline = true;
-    video.src = url;
+    video.src = rawSource;
     els.inlineVideoMount.appendChild(video);
   } else {
     const iframe = document.createElement('iframe');
-    iframe.src = url;
-    iframe.allow = 'autoplay; fullscreen; encrypted-media';
+    iframe.src = rawSource;
+    iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media; web-share';
     iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     els.inlineVideoMount.appendChild(iframe);
   }
+}
+
+function mountHtmlEmbedCode(htmlString, container) {
+  const temp = document.createElement('div');
+  temp.innerHTML = htmlString;
+
+  // استخراج وسوم <script> لأن innerHTML لا يشغلها تلقائياً
+  const scripts = Array.from(temp.querySelectorAll('script'));
+  scripts.forEach(s => s.parentNode.removeChild(s));
+
+  // إدراج عناصر الفيديو (مثل div و iframe) داخل المشغل
+  while (temp.firstChild) {
+    const node = temp.firstChild;
+    container.appendChild(node);
+  }
+
+  // ضمان امتلاء أي iframe غير موضوع داخل حاوية نسبية (مثل أكواد يوتيوب المباشرة)
+  container.querySelectorAll('iframe').forEach(frame => {
+    if (frame.style.position !== 'absolute') {
+      frame.style.width = '100%';
+      frame.style.height = '100%';
+      frame.removeAttribute('width');
+      frame.removeAttribute('height');
+    }
+  });
+
+  // تحميل وتشغيل السكريبتات المرفقة (مثل player.vimeo.com/api/player.js) بدون تكرار
+  scripts.forEach(oldScript => {
+    const src = oldScript.getAttribute('src');
+    if (src) {
+      const alreadyLoaded = document.querySelector(`script[src="${src}"]`);
+      if (alreadyLoaded) return;
+    }
+
+    const newScript = document.createElement('script');
+    Array.from(oldScript.attributes).forEach(attr => {
+      newScript.setAttribute(attr.name, attr.value);
+    });
+    if (!src && oldScript.textContent) {
+      newScript.textContent = oldScript.textContent;
+    }
+    document.body.appendChild(newScript);
+  });
 }
 
 function bindHomeEvents() {
@@ -911,7 +988,7 @@ function bindServersEvents() {
 }
 
 /* =========================================================================
-   THE FORGE (upload.html) — DEPLOYMENT STUDIO
+   THE FORGE (upload.html) — DEPLOYMENT STUDIO (Supports Embed Codes!)
    ========================================================================= */
 function bindForgeEvents() {
   const titleIn = document.getElementById('fgTitle');
@@ -920,6 +997,13 @@ function bindForgeEvents() {
   const qualIn = document.getElementById('fgQuality');
   const posterIn = document.getElementById('fgPoster');
   const sizeIn = document.getElementById('fgSize');
+  const streamIn = document.getElementById('fgStream');
+
+  // تحويل حقل الفيديو تلقائياً ليقبل لصق أكواد التضمين <div...><iframe...> أو الروابط
+  if (streamIn) {
+    streamIn.type = 'text';
+    streamIn.placeholder = 'Paste Vimeo/YouTube Embed Code (<div><iframe>...) or Video URL';
+  }
 
   const updatePreview = () => {
     document.getElementById('prevTitle').textContent = titleIn.value.trim() || 'Untitled Archive';
@@ -974,9 +1058,10 @@ function bindForgeEvents() {
     const quality = qualIn.value;
     const poster = posterIn.value.trim() || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80';
     const size = sizeIn.value.trim() || '4.2 GB';
-    const streamUrl = document.getElementById('fgStream').value.trim();
+    const rawVideoInput = streamIn.value.trim();
+    const isEmbed = /<(iframe|video|div|embed|object|blockquote)\b/i.test(rawVideoInput);
     const server = els.fgServer.value || VORTEX_SERVERS[0].id;
-    const dlUrl = document.getElementById('fgDownload').value.trim() || streamUrl;
+    const dlUrl = document.getElementById('fgDownload').value.trim() || (!isEmbed ? rawVideoInput : '#');
     const synopsis = document.getElementById('fgDesc').value.trim() || 'Engraved into the VORTEX Sanctuary via The Forge.';
 
     return {
@@ -992,7 +1077,8 @@ function bindForgeEvents() {
       backdrop: poster,
       synopsis,
       checksum: 'f91c20b4e7d2...1108a3bc',
-      streamUrl,
+      embedCode: isEmbed ? rawVideoInput : '',
+      streamUrl: !isEmbed ? rawVideoInput : '',
       mirrors: [
         { server, format: `${quality} Master`, size, url: dlUrl }
       ]
@@ -1070,7 +1156,6 @@ function initOpenWorldCanvas() {
   let camY = 180;
   let activeBeacon = null;
 
-  // Volumetric-feeling drifting clouds
   const clouds = Array.from({ length: 16 }, (_, i) => ({
     x: Math.random() * worldW,
     y: 360 + (i % 5) * 110 + Math.random() * 50,
@@ -1080,7 +1165,6 @@ function initOpenWorldCanvas() {
     alpha: 0.04 + Math.random() * 0.06
   }));
 
-  // Floating embers / stars
   const motes = Array.from({ length: 140 }, () => ({
     x: Math.random() * worldW,
     y: Math.random() * worldH,
@@ -1090,7 +1174,6 @@ function initOpenWorldCanvas() {
     crimson: Math.random() > 0.8
   }));
 
-  // Ancient temple silhouettes along ridges
   const ruins = [
     { x: 420, y: 690, pillars: 4, w: 90, h: 120 },
     { x: 1080, y: 640, pillars: 3, w: 76, h: 140 },
@@ -1216,7 +1299,6 @@ function initOpenWorldCanvas() {
       spirit.y = Math.max(90, Math.min(worldH - 110, spirit.y + spirit.vy));
     }
 
-    // Physics cape ribbon segments
     spirit.capePoints[0] = { x: spirit.x, y: spirit.y };
     for (let i = 1; i < spirit.capePoints.length; i++) {
       const prev = spirit.capePoints[i - 1];
@@ -1271,7 +1353,6 @@ function initOpenWorldCanvas() {
     update(time);
     ctx.clearRect(0, 0, width, height);
 
-    // Astrolabe Celestial Eclipse
     const moonX = 1420 - camX * 0.22;
     const moonY = 210 - camY * 0.14;
     const halo = ctx.createRadialGradient(moonX, moonY, 8, moonX, moonY, 240);
@@ -1293,7 +1374,6 @@ function initOpenWorldCanvas() {
     ctx.beginPath(); ctx.arc(0, 0, 155, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
 
-    // Distant ridges + Temple Ruins
     drawRidge(0.2, height * 0.68, '#0c0b10', 65);
     ruins.forEach(r => {
       const rx = r.x - camX * 0.45;
@@ -1306,7 +1386,6 @@ function initOpenWorldCanvas() {
     });
     drawRidge(0.5, height * 0.8, '#09080c', 50);
 
-    // Drifting Cloud Sea Layers
     clouds.forEach(c => {
       c.x += c.speed;
       if (c.x - c.w > worldW) c.x = -c.w;
@@ -1323,7 +1402,6 @@ function initOpenWorldCanvas() {
 
     drawRidge(0.8, height * 0.92, '#060608', 35);
 
-    // Ambient Stars / Embers
     motes.forEach(m => {
       m.y += m.vy;
       if (m.y < 0) m.y = worldH;
@@ -1337,7 +1415,6 @@ function initOpenWorldCanvas() {
       ctx.fill();
     });
 
-    // Shrines / Monoliths + Sky Light Beams
     beacons.forEach(b => {
       const sx = b.x - camX;
       const sy = b.y - camY;
@@ -1381,7 +1458,6 @@ function initOpenWorldCanvas() {
       ctx.restore();
     });
 
-    // Draw Winged Spirit & Flowing Cape Ribbon
     ctx.beginPath();
     spirit.capePoints.forEach((pt, idx) => {
       const px = pt.x - camX;
@@ -1403,7 +1479,6 @@ function initOpenWorldCanvas() {
     ctx.fillStyle = wispGlow;
     ctx.beginPath(); ctx.arc(sx, sy, 34, 0, Math.PI * 2); ctx.fill();
 
-    // Subtle Spirit Head & Wings
     ctx.fillStyle = '#fff9ee';
     ctx.beginPath(); ctx.arc(sx, sy - 3, 4, 0, Math.PI * 2); ctx.fill();
 
