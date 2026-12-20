@@ -147,7 +147,7 @@ const VORTEX_MEDIA = [
     checksum: '7902699be42c...5f23879c',
     streamUrl: 'https://vimeo.com/1256885870?fl=tl&fe=ec&share=copy',
     files: [
-      { title: 'S01E01 — The Scorched Reel', size: '4.1 GB', streamUrl: 'https://vimeo.com/reviews/7ca4374a-4d6f-4ae5-820b-2c728cb668cf/videos/1256885870', url: 'https://vimeo.com/reviews/7ca4374a-4d6f-4ae5-820b-2c728cb668cf/videos/1256885870' },
+      { title: 'S01E01 — The Scorched Reel', size: '4.1 GB', streamUrl: 'https://player.vimeo.com/video/1256885870?autopause=0&amp;player_id=0&amp;app_id=58479', url: 'https://vimeo.com/reviews/7ca4374a-4d6f-4ae5-820b-2c728cb668cf/videos/1256885870' },
       { title: 'S01E02 — Frequency of Dread', size: '4.3 GB', streamUrl: 'https://vimeo.com/1256885870?fl=tl&fe=ec&share=copy', url: 'https://vimeo.com/1256885870?fl=tl&fe=ec&share=copy' }
     ],
     mirrors: [
