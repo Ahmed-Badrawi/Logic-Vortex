@@ -133,6 +133,7 @@ const VORTEX_MEDIA = [
     ]
   },
   {
+    {
     id: 'VTX-103',
     category: 'series',
     title: 'Family Matters Season 2',
@@ -140,16 +141,26 @@ const VORTEX_MEDIA = [
     year: 2026,
     quality: '720p',
     size: '642.1 MB',
-    sizeNumeric: 34.2,
+
     poster: 'https://i.mydramalist.com/PenWk0_4c.jpg',
-    backdrop: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1500&q=80',
-    synopsis: 'An acoustic forensics specialist restores burned magnetic tapes from a sealed sanatorium, only to hear events yet to occur.',
-    checksum: '7902699be42c...5f23879c',
-    streamUrl: 'https://player.vimeo.com/api/player.js',
+
     files: [
-      { title: 'S01E01 — The Scorched Reel', size: '4.1 GB', streamUrl: 'https://player.vimeo.com/video/1256885870?autopause=0&amp;player_id=0&amp;app_id=58479', url: 'https://vimeo.com/reviews/7ca4374a-4d6f-4ae5-820b-2c728cb668cf/videos/1256885870' },
-      { title: 'S01E02 — Frequency of Dread', size: '4.3 GB', streamUrl: 'https://vimeo.com/1256885870?fl=tl&fe=ec&share=copy', url: 'https://vimeo.com/1256885870?fl=tl&fe=ec&share=copy' }
-    ],
+        {
+            title: 'S02E01 — The Scorched Reel',
+            size: '4.1 GB',
+            provider: 'vimeo',
+            videoId: '1256885870',
+            streamUrl: 'https://player.vimeo.com/video/1256885870'
+        },
+        {
+            title: 'S02E02 — Frequency of Dread',
+            size: '4.3 GB',
+            provider: 'vimeo',
+            videoId: '1256885870',
+            streamUrl: 'https://player.vimeo.com/video/1256885870'
+        }
+    ]
+}
     mirrors: [
       { server: 'Vortex_russian', format: '4K WEB-DL Pack', size: '34.2 GB', url: '#dl-vtx103-ru' },
       { server: 'Vortex_german',  format: '1080p Pack',     size: '14.0 GB', url: '#dl-vtx103-de' }
