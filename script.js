@@ -155,11 +155,11 @@ const VORTEX_MEDIA = [
   {
     id: 'VTX-103',
     category: 'series',
-    title: 'Family Matters Episode 1',
+    title: 'Family Matters Season 2',
     subtitle: 'SEASON 02 • 8 EPISODES',
-    year: 2025,
+    year: 2026,
     quality: '720p',
-    size: '642.1 MB',
+    size: '10 GB',
     sizeNumeric: 34.2,
     poster: 'https://i.mydramalist.com/PenWk0_4c.jpg',
     backdrop: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1500&q=80',
@@ -167,16 +167,16 @@ const VORTEX_MEDIA = [
     checksum: '7902699be42c...5f23879c',
     files: [
       {
-        title: 'S01E01 — The Scorched Reel',
-        size: '4.1 GB',
+        title: 'Episode 1 — Family Matters 2',
+        size: '642.1 MB',
         embedCode: `<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1256885870?autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="S01E01"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>`,
-        url: '#s01e01'
+        url: 'https://vimeo.com/1256885870?fl=ip&fe=ec&share=copy'
       },
       {
-        title: 'S01E02 — Frequency of Dread',
-        size: '4.3 GB',
-        streamUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
-        url: '#s01e02'
+        title: 'Episode 2 — Family Matters 2',
+        size: '389.9 MB',
+        embedCode: `<div style="padding:75% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1256899302?autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Family Matters Season 2 Episode 2"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>`,
+        url: 'https://vimeo.com/1256899302?fl=tl&fe=ec&share=copy'
       }
     ],
     mirrors: [
